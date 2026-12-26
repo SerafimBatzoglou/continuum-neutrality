@@ -1,0 +1,186 @@
+Paper II | Clean verification of PaperII.Final
+
+Extract from the clean build and fresh kernel replay of the 1,600 proof
+modules and the audit. All 1,601 Lean sources match SOURCES.sha256.
+The original run preceded packaging. The public layout retrieves 802
+modules from Paper I instead of using local source directories.
+Module names and source bytes are unchanged. See VERIFICATION.md for
+the independent build procedure and the interpretation of the results.
+
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+
+Audited 38896 declarations in 1600 modules.
+structure PaperII.MainTheorems (a b : Neutral.Logic.Claim) : Prop
+number of parameters: 2
+fields:
+  PaperII.MainTheorems.pfa : Moore.PhiTree.PFA → Moore.Syntax.Holds a.sentence ∧ Moore.Syntax.Holds b.sentence
+  PaperII.MainTheorems.determine : Moore.Syntax.Holds a.sentence →
+      Moore.Syntax.Holds b.sentence → Cardinal.continuum = Cardinal.aleph 2
+  PaperII.MainTheorems.positions : ∀ (θ : Cardinal.{0}),
+      Ground θ → ∀ (η : Neutral.Target.O), Neutral.Target.Admissible η → Product.AtIndex θ η a ∧ Product.AtIndex θ η b
+  PaperII.MainTheorems.labels : ∀ (θ : Cardinal.{0}),
+      Ground θ → ∀ (κ : Cardinal.{0}), Labels θ κ → AtCardinal θ κ a ∧ AtCardinal θ κ b
+  PaperII.MainTheorems.high : ∀ (θ : Cardinal.{0}),
+      θ.IsInaccessible → ∀ κ ≥ θ, κ ^ Cardinal.aleph0 = κ → AtCardinal θ κ a ∧ AtCardinal θ κ b
+  PaperII.MainTheorems.joint : ∀ (θ : Cardinal.{0}), θ.IsInaccessible → Joint θ a b
+constructor:
+  PaperII.MainTheorems.mk {a b : Neutral.Logic.Claim}
+    (pfa : Moore.PhiTree.PFA → Moore.Syntax.Holds a.sentence ∧ Moore.Syntax.Holds b.sentence)
+    (determine : Moore.Syntax.Holds a.sentence → Moore.Syntax.Holds b.sentence → Cardinal.continuum = Cardinal.aleph 2)
+    (positions :
+      ∀ (θ : Cardinal.{0}),
+        Ground θ →
+          ∀ (η : Neutral.Target.O), Neutral.Target.Admissible η → Product.AtIndex θ η a ∧ Product.AtIndex θ η b)
+    (labels : ∀ (θ : Cardinal.{0}), Ground θ → ∀ (κ : Cardinal.{0}), Labels θ κ → AtCardinal θ κ a ∧ AtCardinal θ κ b)
+    (high :
+      ∀ (θ : Cardinal.{0}), θ.IsInaccessible → ∀ κ ≥ θ, κ ^ Cardinal.aleph0 = κ → AtCardinal θ κ a ∧ AtCardinal θ κ b)
+    (joint : ∀ (θ : Cardinal.{0}), θ.IsInaccessible → Joint θ a b) : MainTheorems a b
+structure PaperII.InaccessibleCases (a : Neutral.Logic.Claim) : Prop
+number of parameters: 1
+fields:
+  PaperII.InaccessibleCases.positions : ∀ (θ : Cardinal.{0}),
+      θ.IsInaccessible → ∀ (η : Neutral.Target.O), Neutral.Target.Admissible η → Product.AtIndex θ η a
+  PaperII.InaccessibleCases.labels : ∀ (θ : Cardinal.{0}),
+      θ.IsInaccessible → ∀ (κ : Cardinal.{0}), Labels θ κ → AtCardinal θ κ a
+constructor:
+  PaperII.InaccessibleCases.mk {a : Neutral.Logic.Claim}
+    (positions :
+      ∀ (θ : Cardinal.{0}),
+        θ.IsInaccessible → ∀ (η : Neutral.Target.O), Neutral.Target.Admissible η → Product.AtIndex θ η a)
+    (labels : ∀ (θ : Cardinal.{0}), θ.IsInaccessible → ∀ (κ : Cardinal.{0}), Labels θ κ → AtCardinal θ κ a) :
+    InaccessibleCases a
+structure PaperII.Witness (R : Type) [Preorder R] [Nonempty R] (θ κ : Cardinal.{0}) (s : Neutral.Logic.Claim) : Prop
+number of parameters: 6
+fields:
+  PaperII.Witness.nontrivial : ⊥ < ⊤
+  PaperII.Witness.zfc : Fol.all_forced_in ⊤ (V (Continuum.Value R)) ZFC
+  PaperII.Witness.firstTwo : Moore.Iteration.SecondUncountable R θ
+  PaperII.Witness.kept : Continuum.Preparation.Preserved R κ
+  PaperII.Witness.literal : ⟦Moore.PhiTree.Boolean.closed s.sentence⟧[V (Continuum.Value R)] = ⊤
+  PaperII.Witness.continuum : Moore.PhiTree.Boolean.continuumEq R κ = ⊤
+constructor:
+  PaperII.Witness.mk {R : Type} [Preorder R] [Nonempty R] {θ κ : Cardinal.{0}} {s : Neutral.Logic.Claim}
+    (nontrivial : ⊥ < ⊤) (zfc : Fol.all_forced_in ⊤ (V (Continuum.Value R)) ZFC)
+    (firstTwo : Moore.Iteration.SecondUncountable R θ) (kept : Continuum.Preparation.Preserved R κ)
+    (literal : ⟦Moore.PhiTree.Boolean.closed s.sentence⟧[V (Continuum.Value R)] = ⊤)
+    (continuum : Moore.PhiTree.Boolean.continuumEq R κ = ⊤) : Witness R θ κ s
+def PaperII.PositionModel : Cardinal.{0} → Ordinal.{0} → Neutral.Logic.Claim → Prop :=
+fun θ η s => ∃ R x, ∃ (x_1 : Nonempty R), ∃ κ, Witness R θ κ s ∧ Position.Indexed R Cardinal.aleph0 κ η
+def PaperII.CardinalModel : Cardinal.{0} → Cardinal.{0} → Neutral.Logic.Claim → Prop :=
+fun θ κ s => ∃ R x, ∃ (x_1 : Nonempty R), Witness R θ κ s ∧ Retains R θ
+def PaperII.JointModel : Cardinal.{0} → Neutral.Logic.Claim → Neutral.Logic.Claim → Prop :=
+fun θ a b => ∃ R x, ∃ (x_1 : Nonempty R), Witness R θ θ a ∧ Witness R θ θ b ∧ Retains R θ
+def PaperII.Ground : Cardinal.{0} → Prop :=
+fun θ => θ.IsInaccessible ∧ ∀ ρ < θ, ∃ κ < θ, ρ < κ ∧ PaperII.Measurable κ
+def PaperII.Labels : Cardinal.{0} → Cardinal.{0} → Prop :=
+fun θ κ => κ = Cardinal.aleph 1 ∨ θ ≤ κ ∧ κ ^ Cardinal.aleph0 = κ
+def Neutral.Target.Admissible : Neutral.Target.O → Prop :=
+fun η => 1 ≤ η ∧ ((∃ ξ, η = ξ + 1) ∨ Cardinal.aleph0 < Ordinal.cof η)
+structure PaperII.Retains (R : Type) [Preorder R] (θ : Cardinal.{0}) : Prop
+number of parameters: 3
+fields:
+  PaperII.Retains.low : Moore.Iteration.SecondUncountable R θ
+  PaperII.Retains.cardinals : ∀ κ ≥ θ, Continuum.Preparation.Preserved R κ
+  PaperII.Retains.cofinalities : ∀ (α : Ordinal.{0}), θ ≤ α.cof → KeepsCof R α
+constructor:
+  PaperII.Retains.mk {R : Type} [Preorder R] {θ : Cardinal.{0}} (low : Moore.Iteration.SecondUncountable R θ)
+    (cardinals : ∀ κ ≥ θ, Continuum.Preparation.Preserved R κ)
+    (cofinalities : ∀ (α : Ordinal.{0}), θ ≤ α.cof → KeepsCof R α) : Retains R θ
+structure PaperII.Position.Enumeration (P : Type) [Preorder P] (θ κ : Position.K) (β : Position.O)
+  (v : Position.O → Position.O → Continuum.Value P) : Prop
+number of parameters: 6
+fields:
+  PaperII.Position.Enumeration.first : ∀ (p : P), (v 0 (Cardinal.ord θ)).atCond p
+  PaperII.Position.Enumeration.last : ∀ (p : P), (v β (Cardinal.ord κ)).atCond p
+  PaperII.Position.Enumeration.total : ∀ i ≤ β, ∀ (p : P), ∃ q ≤ p, ∃ ξ, (v i ξ).atCond q
+  PaperII.Position.Enumeration.unique : ∀ (p : P) (i ξ ν : Position.O),
+      i ≤ β → (v i ξ).atCond p → (v i ν).atCond p → ξ = ν
+  PaperII.Position.Enumeration.increasing : ∀ (p : P) (i j ξ ν : Position.O),
+      i < j → j ≤ β → (v i ξ).atCond p → (v j ν).atCond p → ξ < ν
+  PaperII.Position.Enumeration.initial : ∀ (p : P) (i ξ : Position.O),
+      i ≤ β → (v i ξ).atCond p → Position.InitialOrdinal p ξ
+  PaperII.Position.Enumeration.exhaustive : ∀ (ξ : Ordinal.{0}),
+      Cardinal.ord θ ≤ ξ →
+        ξ ≤ Cardinal.ord κ → ∀ (p : P), Position.InitialOrdinal p ξ → ∃ q ≤ p, ∃ i ≤ β, (v i ξ).atCond q
+constructor:
+  PaperII.Position.Enumeration.mk {P : Type} [Preorder P] {θ κ : Position.K} {β : Position.O}
+    {v : Position.O → Position.O → Continuum.Value P} (first : ∀ (p : P), (v 0 (Cardinal.ord θ)).atCond p)
+    (last : ∀ (p : P), (v β (Cardinal.ord κ)).atCond p) (total : ∀ i ≤ β, ∀ (p : P), ∃ q ≤ p, ∃ ξ, (v i ξ).atCond q)
+    (unique : ∀ (p : P) (i ξ ν : Position.O), i ≤ β → (v i ξ).atCond p → (v i ν).atCond p → ξ = ν)
+    (increasing : ∀ (p : P) (i j ξ ν : Position.O), i < j → j ≤ β → (v i ξ).atCond p → (v j ν).atCond p → ξ < ν)
+    (initial : ∀ (p : P) (i ξ : Position.O), i ≤ β → (v i ξ).atCond p → Position.InitialOrdinal p ξ)
+    (exhaustive :
+      ∀ (ξ : Ordinal.{0}),
+        Cardinal.ord θ ≤ ξ →
+          ξ ≤ Cardinal.ord κ → ∀ (p : P), Position.InitialOrdinal p ξ → ∃ q ≤ p, ∃ i ≤ β, (v i ξ).atCond q) :
+    Position.Enumeration P θ κ β v
+PaperII.actualH (a : Neutral.Logic.Claim) :
+  Continuum.Language.Matrix.eval Continuum.Language.belongs (Moore.PhiTree.Boolean.relative a.sentence) environment ↔
+    Moore.Syntax.Holds a.sentence
+PaperII.atH :
+  (Moore.PhiTree.PFA → TrueAtH P ∧ TrueAtH Q) ∧ (TrueAtH P → TrueAtH Q → Cardinal.continuum = Cardinal.aleph 2)
+PaperII.model (R : Type) [Preorder R] [Nonempty R] : ⊥ < ⊤ ∧ Fol.all_forced_in ⊤ (V (Continuum.Value R)) ZFC
+PaperII.fixed :
+  (Moore.PhiTree.PFA → Moore.Syntax.Holds P.sentence ∧ Moore.Syntax.Holds Q.sentence) ∧
+    (Moore.Syntax.Holds P.sentence → Moore.Syntax.Holds Q.sentence → Cardinal.continuum = Cardinal.aleph 2)
+PaperII.smallP {θ : Cardinal.{0}} (h : Ground θ) : Low θ P
+PaperII.smallQ {θ : Cardinal.{0}} (h : θ.IsInaccessible) : Low θ Q
+PaperII.HighPath.joint_model {θ : Neutral.Long.K} (h : Cardinal.IsInaccessible θ) : Joint θ P Q
+PaperII.HighRandom.above (θ : Neutral.Long.K) (h : Cardinal.IsInaccessible θ) : Product.Above θ P
+PaperII.HighSecond.above {θ : Cardinal.{0}} (h : θ.IsInaccessible) : Product.Above θ Q
+PaperII.Product.at_index {θ : Cardinal.{0}} {η : Ordinal.{0}} {a : Neutral.Logic.Claim} (h : θ.IsInaccessible)
+  (w : Product.Above θ a) (adm : Neutral.Target.Admissible η) (gt : 2 < η) : Product.AtIndex θ η a
+PaperII.main : MainTheorems P Q
+PaperII.qOnly : InaccessibleCases Q
+PaperII.upperPositions (θ : Cardinal.{0}) (h : θ.IsInaccessible) (η : Ordinal.{0}) (a : Neutral.Target.Admissible η)
+  (l : 2 ≤ η) : Product.AtIndex θ η P ∧ Product.AtIndex θ η Q
+PaperII.solution : ∃ a b, MainTheorems a b ∧ InaccessibleCases b
+PaperII.explicitModels :
+  ∃ a b,
+    (Moore.PhiTree.PFA → TrueAtH a ∧ TrueAtH b) ∧
+      (TrueAtH a → TrueAtH b → Cardinal.continuum = Cardinal.aleph 2) ∧
+        (∀ (θ : Cardinal.{0}),
+            Ground θ →
+              ∀ (η : Neutral.Target.O), Neutral.Target.Admissible η → PositionModel θ η a ∧ PositionModel θ η b) ∧
+          (∀ (θ : Cardinal.{0}),
+              Ground θ → ∀ (κ : Cardinal.{0}), Labels θ κ → CardinalModel θ κ a ∧ CardinalModel θ κ b) ∧
+            (∀ (θ : Cardinal.{0}), θ.IsInaccessible → JointModel θ a b) ∧
+              (∀ (θ : Cardinal.{0}),
+                  θ.IsInaccessible → ∀ κ ≥ θ, κ ^ Cardinal.aleph0 = κ → CardinalModel θ κ a ∧ CardinalModel θ κ b) ∧
+                (∀ (θ : Cardinal.{0}),
+                    θ.IsInaccessible → ∀ (η : Neutral.Target.O), Neutral.Target.Admissible η → PositionModel θ η b) ∧
+                  (∀ (θ : Cardinal.{0}), θ.IsInaccessible → ∀ (κ : Cardinal.{0}), Labels θ κ → CardinalModel θ κ b) ∧
+                    ∀ (θ : Cardinal.{0}),
+                      θ.IsInaccessible →
+                        ∀ (η : Neutral.Target.O), Neutral.Target.Admissible η → 2 ≤ η → PositionModel θ η a
+PaperII.branchModels :
+  (Moore.PhiTree.PFA → TrueAtH Neutral.Logic.phi ∧ TrueAtH Neutral.Logic.psi) ∧
+    (TrueAtH Neutral.Logic.phi → Cardinal.continuum ≠ Cardinal.aleph 1) ∧
+      (TrueAtH Neutral.Logic.phi → TrueAtH Neutral.Logic.psi → Cardinal.continuum = Cardinal.aleph 2) ∧
+        ∀ (θ : Cardinal.{0}),
+          θ.IsInaccessible →
+            JointModel θ Neutral.Logic.phi Neutral.Logic.psi ∧
+              (∀ κ ≥ θ,
+                  κ ^ Cardinal.aleph0 = κ → CardinalModel θ κ Neutral.Logic.phi ∧ CardinalModel θ κ Neutral.Logic.psi) ∧
+                ∀ (η : Neutral.Target.O),
+                  Neutral.Target.Admissible η →
+                    2 ≤ η → PositionModel θ η Neutral.Logic.phi ∧ PositionModel θ η Neutral.Logic.psi
+'PaperII.actualH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.atH' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.smallP' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.smallQ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.HighPath.joint_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.HighRandom.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.HighSecond.above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.Product.at_index' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.qOnly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.upperPositions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.explicitModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PaperII.branchModels' depends on axioms: [propext, Classical.choice, Quot.sound]
+[1130.8s] Starting fresh replay of PaperII.Final and its imports
+replaying PaperII.Final with --fresh
+[1577.2s] Fresh replay passed.

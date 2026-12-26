@@ -1,0 +1,19 @@
+name = "continuum_neutrality"
+defaultTargets = ["PaperII"]
+
+[[require]]
+name = "continuum_aleph3"
+git = "https://github.com/SerafimBatzoglou/continuum-coding.git"
+rev = "fcb0229ae4984e61b88bc7a739fe6cb58d357662"
+
+[[lean_lib]]
+name = "Moore"
+globs = ["Moore.+"]
+
+[[lean_lib]]
+name = "Neutral"
+globs = ["Neutral.+"]
+
+[[lean_lib]]
+name = "PaperII"
+globs = ["PaperII.+"]

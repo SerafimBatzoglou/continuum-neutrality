@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Please cite the paper by Serafim Batzoglou, credit GPT 6.3 Astra in OpenAI Codex and include the Git revision used for the Lean formalization."
+title: "Two Individually Continuum-Neutral Principles Determine the Continuum"
+type: software
+authors:
+  - family-names: "Batzoglou"
+    given-names: "Serafim"
+    orcid: "https://orcid.org/0009-0009-1513-8452"
+repository-code: "https://github.com/SerafimBatzoglou/continuum-neutrality"
+license: Apache-2.0
+date-released: 2026-12-26
+keywords:
+  - set theory
+  - continuum hypothesis
+  - proper forcing axiom
+  - Boolean-valued models
+  - Lean
+abstract: >-
+  Lean 4 proofs of the semantic and Boolean-valued statements of Theorems
+  A, B and C. Two consequences of the proper forcing axiom together
+  determine the continuum. Each separately allows every possible position
+  of the continuum over the same suitable ground. GPT 6.3 Astra in OpenAI
+  Codex developed the arguments and formalization under the direction
+  of Serafim Batzoglou.
