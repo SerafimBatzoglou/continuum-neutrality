@@ -1,0 +1,2892 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amsthm,mathtools}
+\usepackage{newtxtext,newtxmath}
+\usepackage[a4paper,left=28mm,right=28mm,top=27mm,bottom=28mm,headheight=23pt,headsep=8mm]{geometry}
+\usepackage{microtype,booktabs,enumitem,xcolor}
+\usepackage{tikz}
+\usepackage{fancyhdr,titlesec}
+\usepackage[bookmarksnumbered=true,linktoc=all]{hyperref}
+\usepackage{bookmark,needspace}
+\usetikzlibrary{arrows.meta}
+\usepackage{array}
+\usepackage[font=small,labelfont={bf,color=ink},labelsep=period]{caption}
+\setcounter{tocdepth}{1}
+\definecolor{accent}{HTML}{155967}
+\definecolor{ink}{HTML}{182D38}
+\definecolor{grayline}{HTML}{AABCC0}
+\hypersetup{colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent,
+  pdftitle={Two Individually Continuum-Neutral Principles Determine the Continuum},
+  pdfsubject={Set forcing, hereditary structures and large cardinals},
+  pdfauthor={Serafim Batzoglou},pdfkeywords={forcing, continuum, proper forcing axiom, ladder systems, weak Kurepa trees}}
+\linespread{1.035}
+\setlength{\parindent}{1.25em}
+\setlist{leftmargin=2em,topsep=4pt,itemsep=3pt,parsep=0pt}
+\setlist[enumerate,1]{label=\textup{(\roman*)}}
+\titleformat{\section}{\large\bfseries\color{ink}}{\textcolor{accent}{\thesection.}}{.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{ink}}{\thesubsection.}{.45em}{}
+\titlespacing*{\section}{0pt}{15pt plus 4pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{11pt plus 3pt minus 1pt}{4pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\color{ink}\textsc{Two continuum-neutral principles}}
+\fancyhead[R]{\small\color{accent}S. Batzoglou\quad\textcolor{ink}{\thepage}}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{grayline}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{firstpage}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\raggedbottom
+\widowpenalty=10000
+\clubpenalty=10000
+\displaywidowpenalty=10000
+\setlength{\emergencystretch}{1.35em}
+\newtheoremstyle{statement}{6pt plus 2pt}{6pt plus 2pt}{\itshape}{}{\bfseries\color{ink}}{.}{.45em}{}
+\theoremstyle{statement}
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+\newtheorem{remark}[lemma]{Remark}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\Ord}{\mathrm{Ord}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\AAp}{\mathbb A}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\JJ}{\mathbb J}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\forces}{\Vdash}
+\newcommand{\name}[1]{\dot{#1}}
+\newcommand{\restr}{\mathbin{\upharpoonright}}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\Fn}{Fn}
+\DeclareMathOperator{\Add}{Add}
+\DeclareMathOperator{\val}{val}
+\newcommand{\PFA}{\mathsf{PFA}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\cc}{\mathfrak c}
+\newcommand{\Lim}{\mathop{\rm Lim}\nolimits}
+\newcommand{\htn}{\mathop{\rm ht}\nolimits}
+\newcommand{\osc}{\mathop{\rm osc}\nolimits}
+\newcommand{\ran}{\mathop{\rm ran}\nolimits}
+\newcommand{\cl}{\mathop{\rm cl}\nolimits}
+\newcommand{\BB}{\mathbb B}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\lad}{\mathcal L}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\ii}{\mathbf 1}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\pair}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+\newcommand{\arxiv}[1]{\mbox{\href{https://arxiv.org/abs/#1}{\nolinkurl{arXiv:#1}}}}
+\newcommand{\headerline}[1]{\par\addvspace{7pt}\noindent{\bfseries\color{ink}#1.}\enspace\ignorespaces}
+\newcommand{\guideentry}[2]{\noindent\hyperref[#1]{\makebox[1.65em][l]{\ref*{#1}.}#2}\nobreak\hfill\pageref{#1}\par}
+\title{Two Individually Continuum-Neutral Principles Determine the Continuum}
+\author{Serafim Batzoglou}
+\date{26 December 2026}
+\renewenvironment{abstract}{\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\rightmargin}{1.5em}}\item\small\noindent\textbf{Abstract.}\enspace\ignorespaces}{\end{list}}
+\begin{document}
+\thispagestyle{firstpage}
+\pdfbookmark[1]{Title and abstract}{title}
+\noindent{\small\color{accent}\textsc{Set theory}\hfill 26 December 2026}\par
+\vspace{2pt}
+\noindent{\color{accent}\rule{\linewidth}{.75pt}}\par
+\vspace{9pt}
+{\centering\fontsize{20.6}{24.5}\selectfont\bfseries\color{ink}
+Two Individually Continuum-Neutral Principles\\[2pt]
+Determine the Continuum\par}
+\vspace{7pt}
+{\centering\large\href{https://orcid.org/0009-0009-1513-8452}{Serafim Batzoglou}\par}
+\vspace{3pt}
+{\centering\small Proof and manuscript developed with \textbf{GPT 6.3 Astra} in OpenAI Codex\par}
+\vspace{5pt}
+\begin{abstract}
+The proper forcing axiom implies that there are exactly \(\aleph_2\)
+real numbers. We recover this conclusion in \(\ZFC\) from two fixed
+consequences \(P,Q\) of the axiom. Each alone leaves open every
+possible position of the continuum in the aleph sequence. Start with
+any universe containing a strongly inaccessible limit of measurable
+cardinals. For each possible position we can force \(P\) with the
+continuum at that position, and separately do the same for \(Q\).
+We can also force both together. The two principles are \(\Pi_2\)
+sentences over \((H(\omega_2),\in,\omega_1)\). Only our construction
+of \(P\) with the continuum hypothesis uses the measurable cardinals.
+A strongly inaccessible cardinal suffices in every other case.
+Our Lean proofs verify the implications and construct the required
+Boolean-valued models.
+\end{abstract}
+
+\section{Introduction}\label{intro}
+
+The continuum is the number of real numbers. The continuum hypothesis
+(\(\CH\)) says it is \(\aleph_1\), the first uncountable cardinal.
+The proper forcing axiom (\(\PFA\)) implies it is \(\aleph_2\), the
+next one.
+
+Suppose we keep only those consequences of the proper forcing axiom
+that allow the continuum to be \(\aleph_1\), or \(\aleph_2\), or \(\aleph_3\),
+and so on through every possible value. How many of them do we need
+to recover the size of the continuum?
+
+Two suffice. Call them \(P\) and \(Q\). Starting from one suitable
+universe of sets, the \emph{ground}, we can use forcing to obtain
+an extension in which \(P\) holds and there are \(\aleph_1\) reals,
+and another in which \(P\) holds and there are \(\aleph_3\) reals.
+We can do the same for \(Q\). We can also obtain an extension
+in which both hold. Yet \(\ZFC\) alone proves that whenever both
+hold there are exactly \(\aleph_2\) reals. One principle cannot
+suffice, since each allows both \(\CH\) and its failure.
+
+Write \(\cc=2^{\aleph_0}\), \(\mu=\omega_1\) and
+\(\HH=(H(\omega_2),\in,\mu)\), where \(H(\kappa)\) consists of the
+sets of hereditary size less than \(\kappa\). Only \(\mu\) is named.
+Both principles have the \(\Pi_2\) form
+\(\forall x\,\exists y\,\varphi(x,y)\) over \(\HH\), where \(x,y\)
+are tuples and all quantifiers in \(\varphi\) are bounded. We write
+\(P\) for \(\HH\models P\) when the universe is clear.
+
+An ordinal \(\eta\ge1\) is a \emph{possible index} if it is a
+successor or has uncountable cofinality. K\"onig's theorem excludes
+all other indices.
+
+\begin{mainthm}[Final positions]\label{positions}
+There are two \(\Pi_2\) sentences \(P,Q\) in the language of \(\HH\)
+such that \(\ZFC\) proves
+\[
+                \PFA\ \Longrightarrow\ P\land Q\
+                       \Longrightarrow\ \cc=\aleph_2 .
+\]
+Let \(V\) be any ground with a strongly inaccessible cardinal
+\(\theta\). For every possible index \(\eta\) of \(V\) one can force
+\[
+                   Q\land\cc=\aleph_\eta .
+\]
+One can also force \(P\land\cc=\aleph_\eta\) for every such \(\eta\ge2\),
+and for \(\eta=1\) as well if \(\theta\) is a limit of measurable
+cardinals. At \(\eta=2\) one can force \(P\land Q\) together.
+All these are set forcings over \(V\) preserving \(\omega_1\)
+and making \(\theta=\omega_2\).
+\end{mainthm}
+
+The sentences are chosen before \(V,\theta,\eta\). The index
+\(\eta\) is held fixed, but \(\aleph_\eta\) is computed anew in the
+extension. At \(\eta\ne2\) the two extensions must be different,
+and neither can satisfy \(\PFA\).
+We call \(S\) \emph{continuum-neutral over \(V\)} if, for every
+possible index \(\eta\) in \(V\), some set forcing over \(V\) forces
+\(S\land\cc=\aleph_\eta\).
+
+\subsection{Keeping the target cardinal}
+
+In Theorem~\ref{positions} the new \(\aleph_3\) is larger than
+the old \(\aleph_3\), since \(\theta\) becomes \(\aleph_2\).
+We can also prescribe a ground cardinal as the target. In \(V\) put
+\[
+  \Lambda_\theta=\{\mu\}\ \cup\
+     \{\lambda\ge\theta:\lambda\text{ is a cardinal and }\lambda^{\aleph_0}=\lambda\}.
+\]
+
+\begin{mainthm}[Ground cardinals]\label{labels}
+Let \(P,Q,V,\theta\) be as in Theorem~\ref{positions}.
+For every \(\lambda\in\Lambda_\theta\) there is a set forcing over
+\(V\) giving \(Q\land\cc=\lambda\). For each such \(\lambda\ge\theta\)
+there is also one giving \(P\land\cc=\lambda\). The latter conclusion
+extends to \(\lambda=\mu\) if \(\theta\) is a limit of measurable
+cardinals. At \(\lambda=\theta\) one forcing gives both sentences.
+All these forcings preserve \(\omega_1\), make \(\theta=\omega_2\),
+and preserve all ground cardinals and cofinalities at least \(\theta\).
+\end{mainthm}
+
+We make no claim that the large-cardinal hypotheses are necessary.
+For \(\lambda\ge\theta\) the countable power bound is necessary to
+preserve cardinals from \(\theta\) on (Section~\ref{assemble}).
+Under GCH every ground cardinal \(\lambda\ge\theta\) of uncountable
+cofinality is available. If \(\mu\le\cf^V\lambda<\theta\), the
+final cofinality is \(\mu\).
+
+For example, to obtain \(\cc=\aleph_{\omega_1}\) under GCH take
+\(\lambda=\aleph^V_{\theta+\omega_1}\). The surviving cardinals
+from \(\theta\) on start at \(\aleph_2\), and \(2+\omega_1=\omega_1\).
+This target has cofinality \(\omega_1\) before and after forcing.
+Already in the ground \(\lambda^{\aleph_1}>\lambda\), so we cannot
+enumerate all \(\omega_1\)-sequences in \(\lambda\) slots.
+Without GCH, passing from Theorem~\ref{labels} to
+Theorem~\ref{positions} can involve preliminary collapses above \(\theta\).
+
+\subsection{Moore's question}
+
+Moore~\cite[Theorem~12.2 and Problem~14.4]{Moore} asks for two
+\(\Pi_2\) sentences in this language, each separately forceable
+with more than \(\aleph_2\) reals, which together imply that there
+are at most \(\aleph_2\). Asper\'o, Larson and Moore~\cite[Theorem~1.2]{ALM}
+had obtained a result at the other end. Their two \(\Pi_2\) sentences
+\(A,B\) can separately hold with \(\CH\), using an inaccessible
+limit of measurables for \(A\). Together they imply
+\(2^{\aleph_0}=2^{\aleph_1}\), ruling out \(\CH\).
+
+With \(\theta\) a limit of measurables, Theorem~\ref{positions}
+allows \(\CH\) and arbitrarily large continua on each side.
+A simpler pair answers Moore's question, but its first member
+excludes \(\CH\).
+
+\begin{mainthm}[The branch and reading principles]\label{moore}
+There are fixed \(\Pi_2\) sentences \(\Phi,\Psi\) for \(\HH\) such that
+\(\PFA\) implies both and \(\ZFC\) proves
+\[
+             \Phi\ \Longrightarrow\ \neg\CH,\qquad
+             \Phi\land\Psi\ \Longrightarrow\ \cc=\aleph_2 .
+\]
+If \(\theta\) is strongly inaccessible and \(\lambda\ge\theta\)
+is a cardinal with \(\lambda^{\aleph_0}=\lambda\), two set forcings
+over this ground give \(\Phi\) and \(\Psi\), respectively, each with
+\(\cc=\lambda\). Both preserve \(\omega_1\), make \(\theta=\omega_2\),
+and preserve all cardinals and cofinalities at least \(\theta\).
+At \(\lambda=\theta\) one forcing gives both principles.
+\end{mainthm}
+
+In particular, one may start with a supercompact \(\theta\) and GCH
+and prescribe any regular \(\lambda>\theta\) on both sides.
+Our first proof for these regular targets used a
+\(\PFA\) preparation on the \(\Phi\) side and a separate diamond
+preparation on the \(\Psi\) side, with \(\lambda^{<\theta}=\lambda\)
+in the common ground. We give the more general proof throughout.
+Only the proof of \(P\) with \(\CH\) uses the measurables.
+
+\subsection{Why two new clauses are needed}
+
+To count the reals we can count their descriptions, provided
+every real has one. Fix a ladder system. In Theorem~\ref{moore}
+a description consists of a triple of ordinals below \(\omega_2\)
+and a branch of the tree it specifies. Each description gives at
+most one real. Now \(\Phi\) bounds the number of branches per tree
+by \(\aleph_1\), and \(\Psi\) ensures that every real has a description.
+Hence the upper bound \(\aleph_2\cdot\aleph_1=\aleph_2\).
+Under \(\CH\), however, the full binary tree of countable sequences
+has just \(\aleph_1\) nodes and \(2^{\aleph_1}\) branches, violating
+\(\Phi\).
+
+To allow \(\CH\) on each side, try \(A\lor\Phi\) and
+\(B\lor(\Psi\land\neg\CH)\). In two cases \(A\) bounds
+\(2^{\aleph_1}\) by \(\aleph_2\). The branch count handles a third.
+In the fourth, \(\Phi\land B\), we have neither the bound from \(A\)
+nor the descriptions from \(\Psi\). We add one clause to each sentence and take
+\begin{equation}\label{pair}
+       P=A\lor(\Phi\land D),\qquad
+       Q=(B\land U)\lor(\Psi\land\neg\CH).
+\end{equation}
+For each sequence \(X\) of \(\omega_1\) reals and each ladder system,
+\(U\) asks for one function writing finite words along ladders to
+predict each limit entry by a countable list. By \(D\), some limit
+entry of any successfully predicted sequence is obtained from
+earlier entries and the ladders by one of at most \(\aleph_2\) Borel
+functions. If \(\cc>\aleph_2\), choose each entry to evade them all.
+Thus \(D\) and \(U\) give the missing bound.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & \(B\land U\) & \(\Psi\land\neg\CH\)\\
+\midrule
+\(A\) & Triple and diagram counts & Triple count and \(\neg\CH\)\\[2pt]
+\(\Phi\land D\) & Diagonalization using \(D,U\) & Branch count using \(\Phi,\Psi\)\\
+\bottomrule
+\end{tabular}
+\caption{Each row together with each column implies \(\cc=\aleph_2\).
+In the second row \(\Phi\) supplies the lower bound in both cases.}
+\end{table}
+
+The countable list serves two purposes. In the direct forcing
+of \(Q\) with \(\CH\) it accommodates every value a name can take
+in a certain countable model. We can therefore decide what to
+write before we know which value will occur. The iteration adds
+no reals and collapses the size of the old reals to \(\aleph_1\).
+In a random extension some column of a successful list must give
+a conditional atom. Recovering that atom gives a ground-model
+Borel code. To express \(D\) without naming the ground, we show
+how to read this code even with a new ladder system.
+
+
+\begin{corollary}[A deduction from Theorem~\ref{positions}]\label{two}
+Fix a ground \(V\) with GCH and a supercompact cardinal. Let
+\(\Gamma_V\) consist of the \(\Pi_2\) sentences in the language of
+\(\HH\) which follow provably in \(\ZFC\) from \(\PFA\) and which
+are continuum-neutral over \(V\). The whole collection holds in
+a single forcing extension of \(V\). The least size of a subcollection
+sufficient in \(\ZFC\) to imply \(\cc=\aleph_2\) is two.
+\end{corollary}
+
+\begin{proof}
+Use the usual forcing of \(\PFA\) from a supercompact
+\cite[Theorem~31.21]{Jech} to realize the collection. A supercompact
+is an inaccessible limit of measurables, as is seen by reflecting
+measurability from a supercompactness embedding closed under
+\(2^\theta\)-sequences for critical point \(\theta\).
+Thus \(P,Q\in\Gamma_V\). Each member of \(\Gamma_V\) holds
+in some extension with \(\CH\), so none suffices alone.
+\end{proof}
+
+The restriction to members of \(\Gamma_V\) matters. The single
+sentence \(P\land Q\) is again \(\Pi_2\), but it cannot belong
+to \(\Gamma_V\). The result concerns what a fragment of \(\PFA\)
+can imply. It neither decides \(\CH\) in \(\ZFC\) nor singles out
+an axiom to adopt.
+
+\begin{center}
+\begin{minipage}{.958\linewidth}
+\small\setlength{\parindent}{0pt}
+{\color{grayline}\hrule}\vspace{6pt}
+{\color{ink}\textsc{Guide to the proof}}\hfill{\color{ink}\textsc{Page}}\par
+\vspace{3pt}
+\guideentry{reading}{How a branch certifies one real}
+\guideentry{mixed}{The two sentences and the four cases}
+\guideentry{compact}{Simultaneous readings for compact families of ladders}
+\guideentry{depend}{Prediction in a random extension}
+\guideentry{random}{Listing branches and coloring what remains}
+\guideentry{prepare}{One preparation for the joint model and the random extensions}
+\guideentry{trees}{Independent trees along paths}
+\guideentry{iteration}{A forcing with finite chains at many levels}
+\guideentry{master}{Amalgamation at successors and limits}
+\guideentry{ch}{The two extensions with the continuum hypothesis}
+\guideentry{assemble}{Ground cardinals and final positions}
+\guideentry{lean}{Verification in Lean}
+\vspace{6pt}{\color{grayline}\hrule}
+\end{minipage}
+\end{center}
+
+\section{How a branch certifies one real}\label{reading}
+
+A tree has domain a subset of \(\mu\) and heights below \(\mu\).
+We allow empty levels and levels of size \(\mu\). Use a reflexive
+partial order with a height function increasing strictly on strict
+comparisons. Require below each node, including the node itself, a
+unique predecessor of each height up to its own. These predecessors
+are linearly ordered, by uniqueness applied below the higher one.
+A \emph{branch} meets every level below \(\mu\) and is a downward
+closed chain. A specialization of a subset of the tree assigns
+natural numbers to its nodes, separating distinct comparable nodes.
+
+\begin{definition}\label{phi}
+\(\Phi\) asserts that every such tree \(T\) has a sequence
+\((B_i:i<\mu)\) of branches or empty sets and a specialization of
+\[
+       R(T,\vec B)=\{t\in T:(\forall i<\htn(t))\ t\notin B_i\}.
+\]
+\end{definition}
+
+\begin{lemma}\label{residual}
+A list as in \(\Phi\) contains every branch. Conversely, for an
+exhaustive list \(R(T,\vec B)\) has no uncountable chain.
+In particular \(\Phi\) implies \(\neg\CH\).
+\end{lemma}
+
+\begin{proof}
+For a missing branch choose for each nonempty row \(i\) a height
+\(\alpha_i\) witnessing disagreement. Give blank rows value zero.
+At every limit \(\delta\) closed under \(i\mapsto\alpha_i\), the
+branch node of height \(\delta\) belongs to \(R(T,\vec B)\).
+These nodes form an uncountable chain. Conversely an uncountable
+chain generates a branch by downward closure. If listed at \(i\),
+none of its nodes above height \(i\) remains. Finally, under \(\CH\)
+the tree \(2^{<\mu}\) ordered by extension can be relabeled on \(\mu\)
+and has \(2^{\aleph_1}\) branches.
+\end{proof}
+
+Simply asking that every branch occur on a proposed list would
+put a universal quantifier after the existential one. The coloring
+avoids it. It will also make the witness persist when the universe
+changes.
+
+\subsection{An ordinal triple reads a subset of \(\mu\)}
+
+Use reals in \(2^\omega\), identified with subsets of \(\omega\).
+Let \(\lad\) be the set of nonzero limit ordinals below \(\mu\).
+A ladder system \(C\) assigns to \(\delta\in\lad\) a strictly
+increasing cofinal sequence \(C_\delta:\omega\to\delta\). For
+uniformity allow arbitrary rows with values at most \(\mu\) at
+other countable ordinals. We identify a ladder with its range in
+intersections.
+
+Here is the oscillation of Caicedo and Veli\v ckovi\'c
+\cite[\S\S3--4]{CV}. For \(x,y,z\subseteq\omega\), go through the
+maximal intervals of \(\omega\setminus x\) in increasing order,
+keeping just those \(I\) which meet both \(y\) and \(z\).
+Write \(0\) if \(\min(I\cap y)\le\min(I\cap z)\), and \(1\) otherwise.
+Denote the resulting word by \(\osc(x,y,z)\).
+
+Fix \(\mu<a<b<c<\omega_2\). For countable \(X\subseteq Y\subseteq c\)
+write \(Y_k=Y\cap k\) at the four cuts \(k=\mu,a,b,c\), and similarly
+for \(X\). Suppose \(X_\mu<Y_\mu\) are ordinals and \(Y_\mu\in\lad\).
+For \(\xi\in Y_k\) set
+\[
+ h_k^Y(\xi)=\min\{i:\otp(Y_k\cap\xi)\le C_{\otp(Y_k)}(i)\},
+ \qquad n=n(X,Y)=|X_\mu\cap C_{Y_\mu}|,
+\]
+with minimum of the empty set taken to be zero. On a genuine
+ladder the height counts entries strictly below the rank.
+The \emph{forward test} for a real \(u\) is
+\begin{equation}\label{scan}
+ u\restr n\ \subseteq\
+ \osc\bigl(h_a^Y[X_a]\setminus n,\ h_b^Y[X_b]\setminus n,\
+                    h_c^Y[X_c]\setminus n\bigr).
+\end{equation}
+Thus the output must have length at least \(n\). Here \(n\) as a set
+removes all smaller integers. We allow infinite outputs. The forcings
+will give finite ones.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.65cm,y=.49cm,font=\small]
+\fill[grayline!24](-.43,-.48) rectangle (1.48,2.48);
+\draw[grayline,densely dashed](1.5,-.54)--(1.5,2.58);
+\foreach \j/\lab in {0/z,1/y,2/x}{
+ \draw[grayline](0,\j)--(14,\j);
+ \node[anchor=east] at (-.65,\j) {\(\lab\)};
+}
+\foreach \i in {0,...,14}{
+ \node[below,scale=.86] at (\i,-.45) {\(\i\)};
+ \foreach \j in {0,1,2}{\fill[grayline](\i,\j) circle (1.05pt);}
+}
+\foreach \i in {2,7,13}{
+ \draw[ink!55,line width=1pt](\i,-.39)--(\i,2.38);
+ \fill[ink](\i,2) circle (2.6pt);
+}
+\foreach \i in {3,5,11}{\fill[accent](\i,1) circle (2.65pt);}
+\foreach \i in {6,9,12}{\fill[accent](\i,0) circle (2.65pt);}
+\node[above,accent] at (4.5,2.24){\(0\)};
+\node[above,accent] at (10,2.24){\(1\)};
+\end{tikzpicture}
+\caption{A test of length two. After the shaded positions are removed,
+the first occupied gap has \(3<6\), the next \(11>9\). The test
+accepts exactly the reals beginning with \(01\).}\label{fig:osc}
+\end{figure}
+
+In Figure~\ref{fig:osc} the \(x\)-points separate the two bits.
+This is the feature we shall use in arranging many tests at once.
+
+A \emph{filtration} of \(c\) is an increasing continuous sequence
+\((Y_\xi:\xi<\mu)\) of countable subsets covering \(c\), with
+\(Y_\xi\cap\mu\) strictly increasing ordinals. Write
+\(d(Y)=Y\cap\mu\) when this is an ordinal.
+A \emph{direct reading} of \(r\) relative to \(C\) at \((a,b,c)\)
+is such a filtration for which at every \(\nu\in\lad\), all
+sufficiently late \(\xi<\nu\) pass~\eqref{scan} for \(X=Y_\xi\),
+\(Y=Y_\nu\) and \(u=r\).
+
+A \emph{reading of a key} \(E\subseteq\mu\) uses instead, at each
+such \(\nu\), one real \(u_\nu\) presenting
+\((d(Y_\nu),<,E\cap d(Y_\nu))\).
+Use a bijection \(e:\omega\to d(Y_\nu)\). The bit at
+\(2\pair{i}{j}\) records \(e(i)<e(j)\) and that at \(2i+1\)
+records \(e(i)\in E\). Throughout,
+\(\pair{i}{j}=j^2+i\) for \(i<j\) and \(i^2+i+j\) otherwise.
+
+\begin{lemma}\label{unique}
+For fixed \(C,a,b,c\) there is at most one directly read real and
+at most one read key.
+\end{lemma}
+
+\begin{proof}
+Two filtrations agree on a club of indices. Indeed each countable
+node is contained in a node of the other sequence, so take limits
+closed under the two choices of indices. At a limit point \(\nu\)
+of this club the common earlier nodes have \(n(X,Y_\nu)\) tending
+to infinity by continuity. Thus both target words agree at \(\nu\).
+For a key, equality of the two presentations identifies the same
+predicate on the same ordinal, since well-orders have no nontrivial
+automorphisms. These heights are cofinal in \(\mu\).
+\end{proof}
+
+\subsection{The information on a path}
+
+A key stores a tree \(K\) and, at each node \(s\), pieces of two
+trees for every integer \(n\). To be specific, rank six-tuples of
+countable ordinals by maximum, then lexicographically, as in
+\cite[\S2]{I}. Every rank is countable. The following tuples have
+rank in \(E\) exactly when the indicated fact holds.
+\[
+\begin{array}{ll}
+ (0,s,0,0,0,0)&s\text{ belongs to }K,\\
+ (1,s,t,0,0,0)&\text{the comparison from }s\text{ to }t\text{ is stored},\\
+ (2,s,n,d,v,0)&v\text{ is in the piece at }(s,n,d),\\
+ (3,s,n,d,v,w)&\text{the comparison from }v\text{ to }w\text{ is in that piece}.
+\end{array}
+\]
+Here \(d<2\). Ignore unused bits. For \(K\) restrict comparisons to
+its domain and add equality. For a branch \(p\) of \(K\), let
+\(T(p,n,d)\) have domain the union of the domains along \(p\) and
+relation the union of the comparisons along \(p\), restricted to this
+domain and made reflexive. Require \(K\) and these unions to be trees.
+For \(p\) to certify \(r\) require for each \(n\)
+\begin{equation}\label{bit}
+ \text{a branch of }T(p,n,r(n))\quad\text{and a specialization of }
+                         T(p,n,1-r(n)).
+\end{equation}
+The heights are determined by the order, since a node's strict
+predecessors have precisely its height as order type. No tree admits
+both a branch and a specialization. Thus even an unintended path
+certifies at most one real. Asking only for the branch on the
+selected side would permit two full chains to certify either bit.
+
+\begin{definition}\label{psi}
+\(\Psi\) asserts that for each \(C\) and each real \(r\) there are
+\(a,b,c\), a reading of a key \(E\) relative to \(C\) at that triple,
+and a branch of the decoded tree certifying \(r\).
+\end{definition}
+
+Fix one ladder system in the universe. There are at most \(\aleph_2\)
+triples and by Lemma~\ref{unique} at most that many keys.
+By Lemma~\ref{residual} and~\eqref{bit}, under \(\Phi\) each contributes
+at most \(\aleph_1\) reals. Under \(\Psi\) these cover all reals.
+This proves the \(\ZFC\) implications of Theorem~\ref{moore}.
+The choice of a ladder for this count takes place after satisfaction
+of the sentences has been assumed.
+
+\section{The two sentences and the four cases}\label{mixed}
+
+\subsection{The principles of Asper\'o, Larson and Moore}
+
+We give the conventions for \(A,B\) explicitly. References to
+numbered results of~\cite{ALM} use the authors' Cornell manuscript,
+in particular Definitions~2.1 and~2.2. Use triples \(a<b<c\) in
+\((\mu,\omega_2)\) of cofinality \(\mu\). Use filtrations containing
+\(\mu,a,b\) in the first node, with no last element at any of the
+four cuts and strictly increasing suprema at each cut. Call these
+filtrations good. One can thin a covering \(\omega_1\)-chain as in~\cite{ALM} to
+this form when the cuts have cofinality \(\mu\). For the original
+chain \((N_\xi)\), on a club of limit indices \(\nu\) we have
+\(N_\nu\cap\mu=\nu\). Indeed close \(\nu\) both under the map
+sending \(\xi<\mu\) to a stage containing it and under
+\(\xi\mapsto\sup(N_\xi\cap\mu)+1\), and use continuity.
+Close also under passage to larger nodes containing points
+above the four suprema. Take a continuous subsequence on this
+club, starting after the three constants occur. Eventual tests
+at limits persist with the word indexed by the original height.
+
+The test for \(A\) uses the same \(n\), but first forms the full
+finite word \(\osc(h_a^Y[X_a],h_b^Y[X_b],h_c^Y[X_c])\) and
+\emph{reverses} it before taking the prefix of length \(n\).
+With indices starting at zero, reversal sends \(i\) to
+\(\ell-1-i\) for length \(\ell\). The sets are finite because the
+earlier ranks are bounded at each cut. We use the following statements.
+
+\headerline{\(A\)}
+For each \(C\) and \(g:\mu\to2\), some triple and good filtration
+read a function \(u:\mu\to2^\omega\) by the reversed test. At
+limit index \(\nu\) the word for all sufficiently late earlier
+nodes is \(u(d(Y_\nu))\), in the sense of prefix agreement to
+length \(n\). Each \(u(\delta)\) codes \(g\restr\delta\).
+
+Here is the presentation convention for \(A\). For a real \(r\)
+write \(i\mathrel{E_r}j\) if \(r(2^{i+1}(2j+1))=1\).
+The real presents \(x\) if for some sequence of sets \(e\)
+\[
+       e(j)=\{e(i):i\mathrel{E_r}j\},\qquad
+       x=\{e(i):r(2i+1)=1\}.
+\]
+We use the graph of the restriction as \(x\). Enumerating a countable
+transitive set containing the elements of \(x\) suffices. For finite
+domains one can include the natural numbers. This also allows
+repeated labels. If \(e,e'\) witness presentations by the same
+\(r\), induction on the rank of \(e(j)\) gives \(e(j)=e'(j)\)
+for all \(j\). Thus \(x\) is unique. This convention permits the
+transitive-closure codes of~\cite{ALM}. Only infinite limit
+restrictions enter the oscillation test.
+
+\headerline{\(B\)}
+For every \(C\), triple and good filtration \((Y_\xi:\xi<\mu)\)
+there is \(f:\mu\to 2^{<\omega}\) such that for every
+\(\delta\in\lad\) the words on \(C_\delta\) write a diagram
+as follows. Choose strictly increasing indices \(j_n\) with
+limit \(\nu<\mu\). Put \(X_n=Y_{j_n}\) and
+\(N=Y_\nu=\bigcup_n X_n\), requiring \(d(N)>\delta\).
+For a surjection \(x:\omega\to N\) with
+\((x_0,x_1,x_2)=(\mu,a,b)\), the diagram is the real \(z\) given by
+\[
+ \begin{aligned}
+ z(\pair{i}{2n})=1     &\ \Longleftrightarrow\ x_i<x_n,\\
+ z(\pair{i}{2n+1})=1   &\ \Longleftrightarrow\ x_i\in X_n .
+ \end{aligned}
+\]
+The even columns recover equality as well as order, so repetitions
+cause no ambiguity in the collapsed structure. To \emph{write}
+\(z\) means that the words \(f(C_\delta(i))\) are eventually
+initial segments of \(z\) and their lengths tend to infinity.
+Equivalently they are finite-to-one and have union \(z\) after
+finitely many omissions. This is a precise diagram convention for
+the collapse in~\cite{ALM}. We require \(B\) only on good inputs.
+Section~\ref{ch} gives the one-instance argument for this version.
+
+\begin{lemma}\label{alm}
+In \(\ZFC\), \(A\) implies \(2^{\aleph_1}=\aleph_2\), and
+\(A\land B\) implies \(\cc=2^{\aleph_1}\).
+\end{lemma}
+
+\begin{proof}
+Fix \(C\). The club comparison of Lemma~\ref{unique} applies to
+the reversed test because common pairs of nodes give identical
+words of unbounded tested lengths. Thus each triple determines
+\(g\restr\delta\) for cofinally many \(\delta\), with agreement of
+any two readings on a club of heights. There is at most one \(g\)
+per triple. Count the triples and apply Cantor's theorem.
+
+For the second assertion we give the argument of
+\cite[Proposition~2.3]{ALM} with the precise diagrams above.
+For each \(g\) choose a witness for \(A\), then apply \(B\)
+to that filtration and call the resulting function \(f_g\).
+At every \(\delta\in\lad\), \(f_g\restr\delta\) and the fixed \(C\)
+determine \(z\) by uniqueness of the real written on \(C_\delta\).
+In the collapsed structure one can compute all four order types,
+the ranks of the earlier points and thus the reversed words
+for \((X_n,N)\). Their tested lengths tend to infinity.
+For each bit, all sufficiently late tests therefore give the bit
+of the presentation of \(g\restr d(N)\). In particular
+\(f_g\restr\delta\) determines \(g(\delta)\).
+
+If \(\cc<2^{\aleph_1}\), weak diamond~\cite[Theorem~4.1(1)]{DS}
+would now yield a contradiction by guessing this decoder and
+taking the complement of the guess. We give a direct count. Code finite words injectively by reals, writing \(e\)
+for the coding. Start with the sequence \(s_g\) whose entry at
+\(\xi\) is the constant real of value \(g(\xi)\).
+On sequences \(s:\mu\to 2^\omega\) use the operations
+\[
+ (Ls)(\xi)=s(\xi+1),\qquad (T_n s)(\xi)=e(f_{h_n}(\xi)),
+ \qquad h_n(\zeta)=s(\zeta)(n).
+\]
+Record the value at zero of every finite composition applied to
+\(s_g\), including the identity. This countable record determines
+\(g\). Indeed, compare two equal records and induct on \(\xi\)
+for all compositions at once. At a successor apply the preceding
+equality to \(L\) of the sequence. At a nonzero limit the earlier
+entries of \(T_n s\) determine the bit \(h_n(\xi)\), for every
+\(n\), by the decoding just proved. Hence \(2^{\aleph_1}\le
+\cc^{\aleph_0}=\cc\).
+\end{proof}
+
+\subsection{Predicting by a countable list}
+
+Write \(z[j](k)=z(\pair{j}{k})\) for the \(j\)th column of a real.
+For \(X:\mu\to2^\omega\), a \emph{prediction} \((C,f,z)\) consists
+of a ladder system, a function \(f:\mu\to2^{<\omega}\), and reals
+\(z_\delta\) for \(\delta\in\lad\). For each such \(\delta\) require
+\begin{equation}\label{writing}
+ \begin{gathered}
+ f(C_\delta(i))\subseteq z_\delta\ \text{eventually in }i,\qquad
+ |f(C_\delta(i))|\longrightarrow\infty,\\
+ X_\delta=z_\delta[j]\quad\text{for some }j<\omega .
+ \end{gathered}
+\end{equation}
+The column may vary with \(\delta\). The function \(f\) is the
+same on the whole of \(\mu\). For example, at \(\delta=\omega\)
+with \(C_\omega(i)=i\), setting \(f(i)=z_\omega\restr i\) offers
+all the columns of \(z_\omega\) as possibilities for \(X_\omega\).
+The constraint comes from making one assignment work along all
+the ladders.
+
+\headerline{\(U\)}
+For every \(C,X\) there are \(f,z\) giving a prediction.
+
+\headerline{\(D\)}
+For every \(C,X,f,z\) giving a prediction there are a
+\(\delta\in\lad\) and a real \(r\) directly read relative to this
+\(C\) at some triple, such that
+\begin{equation}\label{dependence}
+                       X_\delta=F_r(C,X\restr\delta).
+\end{equation}
+Here \(r\) is a Borel code, specified below. The restriction to
+earlier entries applies only to \(X\). In particular \(C_\delta\)
+itself is available. We impose the code requirement even when
+\(F_r\) is constant. Otherwise the constant function with value
+\(X_\delta\) would make the statement vacuous.
+
+\begin{lemma}\label{diagonal}
+\(D\land U\) implies \(\cc\le\aleph_2\).
+\end{lemma}
+
+\begin{proof}
+Fix \(C\). If \(\cc>\aleph_2\), build \(X\) by recursion, choosing
+\(X_\delta\) at each limit outside the values in~\eqref{dependence}
+for every directly read valid code. There are at most \(\aleph_2\)
+such values by Lemma~\ref{unique} and uniqueness of evaluation.
+Use zero elsewhere. A prediction supplied by \(U\) contradicts \(D\).
+\end{proof}
+
+\subsection{The codes and the quantifiers}\label{syntax}
+
+For clarity we fix a particular coding. A real \(r\) specifies
+bits \(r[t,i,j]=r(\pair{t}{\pair{i}{j}})\). At tag zero require a
+map \(v:\omega\to\mu\) with
+\[
+           v(i)=\{v(j):r[0,i,j]=1\}.
+\]
+It is unique by induction on the ordinals on the left. Any countable
+set of ordinal labels can be accommodated by enumerating a nonempty
+countable initial segment containing them, with repetitions if needed.
+The other tags describe a countable Boolean circuit. Gate \(i\)
+is true exactly when all its inputs are false. The inputs are
+\begin{itemize}
+\item the flag \(r[1,i,0]\), or a gate \(j\) with \(r[2,i,j]=1\),
+\item a bit \(X_{v(j)}(k)\) with \(r[3,i,\pair{j}{k}]=1\),
+\item an equality \(C_{v(j)}(k)=v(l)\) with
+ \(r[4,i,\pair{j}{\pair{k}{l}}]=1\).
+\end{itemize}
+Require \(v(j)<\delta\) for tag three, \(v(j)\in\lad\) for tag four,
+and a countable ordinal rank strictly decreasing to each child gate.
+The output bits are the truths at \(2k\). Induction on the ranks gives
+uniqueness. Conversely countable disjunction and negation can be
+built with these gates. Assign disjoint copies of subexpressions
+to odd locations and put output roots at the even ones. Thus every
+sequence of events in the \(\sigma\)-algebra generated by the displayed
+coordinate tests has such a code. Indeed, the events with countable
+expressions form a \(\sigma\)-algebra containing the generators.
+
+\begin{proposition}\label{syntaxprop}
+The two sentences of~\eqref{pair} are \(\Pi_2\) over \(\HH\), and
+\(\ZFC\) proves that their conjunction implies \(\cc=\aleph_2\).
+\end{proposition}
+
+\begin{proof}
+Use the L\'evy hierarchy, with a finite universal block, a finite
+existential block and a bounded matrix. The ordinal \(\omega\) can
+be universally supplied with the bounded test for the first nonzero
+limit ordinal. Arithmetic graphs are checked by recursion equations.
+For a universal input include all its format witnesses in that
+block and guard the conclusion by their correctness. All legitimate
+inputs have such witnesses. For example countability of nodes uses
+enumerations, cofinality \(\mu\) uses strictly increasing cofinal
+maps, and coverage and continuity of a filtration use its displayed
+sequence. Every countable subset is then captured by regularity of
+\(\mu\). No quantifier over the collection of all countable subsets
+is needed. One can supply \(C_\delta(i)\) by the comparisons
+\(C_\delta(i)<j\) for \(j<\mu\), testing an open final segment or the
+empty row for the value \(\mu\).
+
+All output data are existential. For \(\Phi\) these are the list and
+coloring, with the residual test bounded by the node height. For
+\(\Psi\) include the triple, filtration, key, path and the witnesses
+in~\eqref{bit}. Check ranks of tuples by an order preserving numbering
+without gaps, order types by isomorphisms and a scan bit by enumerating
+the preceding occupied gaps below its starting integer. Require
+both inclusions in every prescribed union or graph. For the reversed scan count occupied gaps to the right instead.
+For \(A\) supply the sequences \(e\), checking the two displayed
+set equalities in both directions. For \(B\) supply the indices,
+the surjection and the two sorts of columns. Thus there is no
+appeal to a predicate for well-foundedness of arbitrary relations.
+For \(U\) supply \(f,z\) existentially. For \(D\) put them in the
+universal block with \(C,X\), since~\eqref{writing} is bounded.
+Supply the reading, ordinal labels, ranks and gate truths existentially.
+All the required families have at most \(\mu\) entries of hereditary
+size at most \(\mu\). They can be supplied as single sets in \(\HH\).
+
+Finally \(\neg\CH\) is expressed by
+\(\forall Y\,\exists x\,(x\subseteq\omega\land x\notin Y)\).
+A set of all reals belongs to \(H(\omega_2)\) exactly under \(\CH\).
+Equivalently, and in the literal formula used for \(Q\), for every
+relation \(R\) on \(\mu\) there is a relation \(S\) on \(\mu\) whose
+diagonal on \(\omega\) differs from every row of \(R\) restricted to
+\(\omega\). This just says that no \(\mu\)-sequence lists the reals.
+For either positive connective move the disjoint universal blocks
+out together, followed by the existential blocks. For disjunction,
+if both disjuncts fail, a pair of failing universal inputs witnesses
+failure of the combined formula.
+
+For the implication, if \(A\) holds, Lemma~\ref{alm} gives the upper
+bound and either \(B\) gives equality or the other disjunct of \(Q\)
+gives \(\neg\CH\). Otherwise \(\Phi\) gives \(\neg\CH\) and the upper
+bound follows from Lemma~\ref{diagonal} or Theorem~\ref{moore}'s
+branch count. These are the four entries of the table in the
+introduction.
+\end{proof}
+
+
+\section{Simultaneous readings for compact families of ladders}\label{compact}
+
+A single oscillation argument will be used twice. For the random
+extension we need uniformity over compact sets of possible ladders.
+For the forcing of \(\Psi\) we need to satisfy several tests chosen
+outside a countable model. In both applications the word to be read
+is fixed once the upper node is fixed.
+
+In this section take regular cardinals \(\mu<a<b<c\) in the current
+universe. They will cease to be cardinals when a generic filtration
+covers \(c\). Say that a countable \(X\subseteq c\) has the required
+\emph{shape} if it contains \(\mu,a,b\), has \(d(X)\in\lad\), and
+has no last point at any cut. Write \(X\prec Y\) for inclusion with
+strict increase of all four suprema, for sets of this shape.
+Use the discrete topology on a countable ordinal \(\xi\) when taking
+compact sets of ladders in \(\xi^\omega\).
+
+\begin{lemma}[Simultaneous test]\label{sim}
+Let \(M\) be a countable elementary submodel of a sufficiently large
+\(H(\chi)\) containing the cuts. Suppose \(\mathcal W\in M\) is an
+inclusion-unbounded family of countable subsets of \(c\) of the
+required shape. Put \(Y=M\cap c\). At each of the four cuts \(k\)
+take a nonempty compact family of ladders on \(\otp(Y_k)\).
+For any real \(u\) there exists \(X\in M\cap\mathcal W\) passing
+\eqref{scan} against \(Y\) for \emph{every} choice of one ladder
+from each family. Neither the families nor \(u\) need belong to \(M\).
+
+For any passing \(X\prec Y\) there is a finite \(s\subseteq X\)
+such that all sets of the required shape between \(s\) and \(X\)
+pass the same tests.
+\end{lemma}
+
+\begin{proof}
+At any fixed position the range of a compact family is finite.
+For every bound below the order type there is a common finite
+position by which all the ladders have exceeded it, by compactness.
+Consequently the heights at a fixed rank are bounded, and their
+minimum tends to infinity as the rank increases cofinally.
+On each bounded set of ranks there are just finitely many possible
+height maps. This proves the last assertion. Retain a point of
+\(X_k\) for each attained height of each possible map at \(a,b,c\).
+At \(\mu\) retain the last counted ladder point for each possible
+initial ladder segment giving a positive count. These finitely many
+points keep all three sets and the cutoff unchanged. We call such
+an \(s\) a guard.
+
+\headerline{The game before the ladders are chosen}
+In \(M\) choose for each finite \(s\subseteq c\) a member
+\(W_s\in\mathcal W\) containing it. Fix in \(M\) countably many
+finitary operations on \(c\) whose closure of each \(s\) contains
+\(W_s\), using enumerations. Include the constants \(\mu,a,b\)
+and operations ensuring the required shape, by closing under
+successors on the cuts, the natural numbers, and enumerations of
+countable ordinals. Denote closure by \(\cl\).
+
+We give the game argument, adapting \cite[proof of Lemma~5]{CV}.
+For \(\nu<\mu\), play \(\omega\) rounds. In each round take
+\(k=a,b,c\) in that order. Player I gives a lower bound
+\(l_{ik}<k\), strictly above the previous endpoint on that coordinate
+if any. Player II responds with
+\(l_{ik}\le p_{ik}<e_{ik}<k\). Player II wins if
+\[
+ Z=\cl(\nu\cup\{p_{ik}:i<\omega,\ k=a,b,c\})
+ \quad\text{satisfies}\quad
+ Z\cap\mu=\nu,\qquad Z\cap[e_{ik},l_{i+1,k})=\varnothing
+\]
+for every \(i,k\). Here \(\nu\) contributes all smaller ordinals.
+Failure is witnessed in finitely many moves, so the game is determined.
+Indeed, starting with the positions witnessing failure, close
+transfinitely under positions where I can enter the set and those
+where II cannot leave it. Inside the resulting set I can decrease
+the entry rank until failure. Outside it II can stay outside.
+
+Player II wins for a club of choices of \(\nu\). Otherwise fix
+winning strategies for I on a stationary set of \(\nu\)'s. A single
+rule dominates them all. Simulate each against the actual responses,
+using a common upper bound for the prescribed moves. For the second
+and third bounds take the supremum also over possible earlier
+responses in the current round. These suprema are below the
+respective cardinals by regularity and \(\mu<a<b<c\). Include the
+previous endpoints plus one. Thus the three bounds can be announced
+from the past rounds alone. Any win by II for these larger bounds
+is a win against each simulated strategy, since the forbidden
+intervals have only grown.
+
+Take increasing elementary models \(N_i\) of size \(\aleph_1\),
+containing the rule, the closure operations and the cuts, with
+\(\mu\subseteq N_i\). Arrange that \(\zeta_{ik}=\sup(N_i\cap k)\)
+has cofinality \(\mu\) with a continuous strictly increasing cofinal
+sequence of length \(\mu\) in \(N_i\cap k\), the sequence as an
+object and \(\zeta_{ik}\) belonging to \(N_{i+1}\).
+For this, form each \(N_i\) as the union of a continuous elementary
+chain of length \(\mu\), putting the preceding suprema into the next
+model at each successor. The sequence of suprema works.
+In a larger structure take a countable elementary \(L\) containing
+all this data with \(\nu=L\cap\mu\) in the stationary set. This
+choice uses the club of heights of countable elementary hulls.
+Respond in round \(i\) by
+\[
+                 p_{ik}=\zeta_{ik},\qquad
+                 e_{ik}=\sup(L\cap\zeta_{i+1,k}).
+\]
+The bounds are in \(N_i\) by induction. The endpoint is the
+\(\nu\)th term of the sequence for \(\zeta_{i+1,k}\), hence belongs
+to \(N_{i+1}\), and strictly exceeds \(p_{ik}\). This puts the
+finite history in \(N_{i+1}\). All the \(p_{ik}\) belong to \(L\),
+so \(Z\subseteq L\) and \(Z\cap\mu=\nu\). The next lower bound is
+below \(\zeta_{i+1,k}\), and every member of \(L\) below that
+ordinal is strictly below \(e_{ik}\). This keeps the closure out of every forbidden interval and
+contradicts the strategy for \(\nu\).
+
+\headerline{Choosing the finite play}
+In \(M\) take a club of winning \(\nu\)'s and corresponding
+strategies for II. For first-round bounds all zero, the endpoints
+over these strategies have a common strict upper bound on each
+coordinate in \(M\), by regularity. Take \(\nu\) on the club in
+\(M\) so high that the minimum count of ladder entries below \(\nu\)
+at the \(\mu\)-cut exceeds every possible height of these bounds.
+This is possible since \(M\cap\mu\) is a limit point of the club.
+Let \(N\) be the maximum such count below \(\nu\).
+Use the chosen strategy for the first round and \(N\) more rounds.
+
+All moves in this finite play can be taken in \(M\). In a coding
+round take the \(a\)-bound with minimum height greater than \(N\)
+and than all heights of the preceding endpoints. For a zero, choose
+the \(b\)-bound above the \(a\)-endpoint in all heights, then the
+\(c\)-bound above the \(b\)-endpoint in all heights. For a one, first
+fix a prospective \(c\)-bound above the \(a\)-endpoint in all
+heights. With this move fixed, all possible \(c\)-endpoints as
+the \(b\)-move varies have a common strict bound in \(M\) below
+\(c\), since \(b<c\) and the strategy and history belong to \(M\).
+Take the \(b\)-bound with minimum height greater than the maximum
+height of this common bound, then use the prospective \(c\)-move.
+Always respect earlier endpoints on the same coordinate.
+These choices use cofinal growth of the minimum height on \(M\cap k\).
+
+Let \(Z'\in M\) be the closure using only \(\nu\) and the finitely
+many chosen points. Continue the play with next bounds above
+\(\sup(Z'\cap k)\) and the last endpoints, then legally forever.
+Since the strategy wins, \(Z'\cap\mu=\nu\). On each other cut
+every point of \(Z'\) lies in one of the played intervals
+\([l_{ik},e_{ik})\), each hit by \(p_{ik}\). The initial round
+disappears under every cutoff. In each subsequent round all the
+\(a\)-heights precede both other groups, which occur in the prescribed
+order, before all heights of the next round. Thus each coding round
+contributes exactly one occupied gap. The first \(n\le N\) bits
+are correct for every quadruple. Take a guard \(s\) at \(Z'\).
+Then \(s\subseteq W_s\subseteq Z'\) and \(W_s\in M\), as required.
+\end{proof}
+
+\subsection{A proper forcing and its compression}
+
+A request consists of reals \(u_\delta\) for \(\delta\in\lad\) and
+nonempty compact families \(\cK(\delta,j)\) of ladders on \(\delta\),
+increasing with \(j<\omega\). Represent each family by its pruned
+finitely branching tree of initial segments, including for every
+\(\xi<\delta\) a depth by which all segments exceed \(\xi\).
+A solution is a good filtration, with the cofinality requirements
+on the triple omitted, passing the forward test at every limit
+node \(Y\) for \(u_{d(Y)}\). For each \(j\) a tail of earlier nodes
+must pass for all independent choices from
+\(\cK(\otp(Y_k),j)\), \(k=\mu,a,b,c\). The tail may depend on \(Y,j\). Thus the quantifiers are
+\(\forall j\,\exists\xi_0\,\forall\xi>\xi_0\) below the limit
+index, with one \(\xi_0\) working for the whole compact family at
+that \(j\).
+
+\begin{lemma}\label{propercompact}
+For a given request there is a proper forcing adding a solution at
+any three specified increasing regular cardinals above \(\mu\).
+In a model of \(\PFA\) every request has a solution at some
+\(\mu<a'<b'<c'<\omega_2\).
+\end{lemma}
+
+\begin{proof}
+Order the empty sequence and continuous \(\prec\)-increasing chains
+of the required shape of countable successor length by end extension.
+At each limit index already present impose the solution tests.
+A successor node covering any prescribed countable subset of \(c\)
+can be appended, by taking a countable elementary hull containing
+that set and the last node and projecting to \(c\).
+
+Fix a countable elementary \(M\) containing the data, a condition
+in \(M\), and put \(Y=M\cap c\). Enumerate the dense open sets in
+\(M\) and the points of \(Y\). At step \(j\), form in \(M\) the
+unbounded family of projections \(R\cap c\) of countable elementary
+models of a sufficiently large fixed intermediate structure
+containing the current condition, the forcing, cuts, next point
+and dense set. Apply Lemma~\ref{sim} at \(Y\) to the four families
+of index \(j\). Take a passing projection with \(R\in M\), choosing
+a witness by elementarity. The guard belongs to \(R\), being a
+finite subset of it. In \(R\) append a node covering the guard
+and the next point, then extend into the dense set. All newly
+appended nodes are contained in \(R\cap c\), contain the guard
+and pass the tests against \(Y\). They lie strictly below \(Y\)
+on all cuts since they belong to \(M\).
+
+The union followed by \(Y\) is a condition by coverage and the
+increase of the compact families. It extends an internal member of
+each dense set, proving properness. The generic union covers \(c\)
+and has length \(\mu\) by strict increase of the heights and their
+unboundedness. In particular it collapses \(c\) to size \(\mu\).
+
+For \(\PFA\) ask only for coverage of the countable ordinals and
+\(\mu,a,b\). The directed family gives a chain of length \(\mu\).
+Its union \(S\) has size \(\mu\). Collapse \(S\) in its ordinal
+order to \(c'=\otp(S)\), taking \(a',b'\) to be the images of
+\(a,b\). The collapse fixes \(\mu\) and everything below it.
+All projected order types and all ranks in the nodes are preserved,
+so the image chain solves the same request. This proves the second
+assertion.
+\end{proof}
+
+Solutions persist in any further \(\mu\)-preserving extension.
+For any two relevant nodes, the earlier ranks on each cut are
+bounded below the upper order type. At a finite depth given by the
+bounds in the request, every branch of the compact tree has passed
+all these ranks. All tests therefore reduce to finitely many tuples
+of prefixes. Every old prefix in a pruned tree had a branch, so the
+same tests cover new paths.
+
+\begin{corollary}\label{solves}
+If every request has a solution with \(c<\omega_2\), then
+\(\Psi\) and \(D\) hold. In particular both follow from \(\PFA\).
+\end{corollary}
+
+\begin{proof}
+Take singleton families from the prescribed \(C\).
+Constant words give direct readings of every real. For \(D\)
+read a code of the constant function with value \(X_\omega\),
+and take \(\delta=\omega\). For \(\Psi\), given \(r\), use as \(K\)
+a single chain of length \(\mu\). On its one branch put a chain of
+length \(\mu\) on side \(r(n)\) and the empty tree on the other
+side, for each \(n\). For example store the entire relation in
+the first piece. Choose the key \(E\) so obtained and for every
+\(\delta\in\lad\) take \(u_\delta\) presenting \(E\cap\delta\)
+on \(\delta\). A solution gives the required reading.
+\end{proof}
+
+\section{Prediction in a random extension}\label{depend}
+
+Write \(\BB_I\) for the measure algebra of the fair-coin product
+on \(2^I\), using Baire sets modulo null sets. Its forcing consists
+of the positive elements, ordered by inclusion modulo null sets.
+We allow \(I=\varnothing\). Forcing statements of Boolean value one
+will also be described as holding almost surely.
+
+\begin{lemma}[Dependence on earlier reals]\label{atom}
+Let \(W\) be any ground. In a \(\BB_I\)-extension, if \((C,f,z)\)
+predicts \(X\), there are \(\delta\in\lad\) and a real \(r\in W\)
+coding a function with \(X_\delta=F_r(C,X\restr\delta)\).
+\end{lemma}
+
+\begin{proof}
+Fix names and restrict to a positive condition forcing the hypothesis.
+Work in \(W\) with normalized measure \(m\) on this condition. Treat
+the coordinates of the names as measurable variables by choosing
+representatives. An ordinal-valued coordinate has countable essential
+range by the countable chain condition (ccc). We will make only
+countably many simultaneous almost sure assertions at any fixed
+ordinal.
+
+Let \(\cG=\sigma(C,X)\) and \(\cG_\delta=\sigma(C,X\restr\delta)\),
+generated by the coordinate tests of Section~\ref{syntax}.
+For a cylinder \(E\) specifying finitely many words of \(f\),
+choose a \(\cG\)-measurable version of \(\EE(\ii_E\mid\cG)\).
+It uses only countably many \(X\)-indices. Indeed the events using
+countably many generators form a \(\sigma\)-algebra, and rational
+cuts suffice for real variables. Fix a countable ordinal strictly
+bounding these indices for each \(E\). On a club of \(\delta\)'s
+the bounds for all cylinders on indices below \(\delta\) lie below
+\(\delta\), by closure under countably many functions of finite
+tuples. For any such \(\delta\in\lad\),
+\begin{equation}\label{conditioning}
+ \EE(\ii_E\mid\cG)\text{ has a }\cG_\delta\text{-measurable version}
+       \quad(E\in\sigma(C,f\restr\delta)).
+\end{equation}
+For intersections of a cylinder with a \(C\)-event, take the latter
+factor outside the conditional expectation. This is a generating
+intersection-closed family. The assertion extends by complements
+and disjoint countable unions. In particular the dependence of
+\(C_\delta\) on new randomness causes no loss in~\eqref{conditioning}.
+
+Fix one such \(\delta\). It is important that the choice of
+\(\delta\) depended on the names and the condition, before seeing
+the random point. Compute \(Z_j\), column \(j\) of the
+real written along \(C_\delta\), with a default on failure. This
+is \(\sigma(C,f\restr\delta)\)-measurable by~\eqref{writing}.
+For every finite word \(s\) choose a \(\cG_\delta\)-measurable version
+\[
+                    q_j(s)=\EE(\ii_{\{s\subseteq Z_j\}}\mid\cG).
+\]
+Outside one null set these weights are nonnegative, start at one
+and add under binary splitting. Since \(X_\delta\) is
+\(\cG\)-measurable,
+\[
+ q_j(X_\delta\restr n)
+ =\EE(\ii_{\{Z_j\restr n=X_\delta\restr n\}}\mid\cG)
+ \ \downarrow\ \EE(\ii_{\{Z_j=X_\delta\}}\mid\cG)
+ \quad\text{almost surely}.
+\]
+The success events over \(j\) cover a set of measure one. Hence
+almost everywhere some \(j\) has positive limit \(p\).
+
+We need not select this \(j\) from the earlier data. Consider all
+triples \(j,h,t\) with \(h\) positive rational and \(t\) a finite
+word. At each length at least \(|t|\), search for a unique extension
+of \(t\) of that length having weight \(>h\), returning the resulting
+path if coherent and a default otherwise. These countably many
+outputs are \(\cG_\delta\)-measurable. At a point with limit \(p>0\),
+choose \(0<h<p\) and a prefix \(t\) of \(X_\delta\) with
+\(q_j(t)<p+h\). At each longer length the true prefix has weight
+at least \(p\) and all competitors together have weight less than
+\(h\). One of the outputs is therefore \(X_\delta\).
+
+Use versions on the uncompleted generated \(\sigma\)-algebra, changing
+null sets if necessary. The coding argument of Section~\ref{syntax}
+supplies a real of \(W\) for each output. Its evaluation in the
+extension has the specified Boolean bits by induction on the gates,
+since countable joins represent countable unions. The countable
+join of the events that a candidate succeeds has value one.
+\end{proof}
+
+\begin{lemma}\label{old}
+Suppose every compact request of Section~\ref{compact} has a
+solution below \(\omega_2\) in \(W\). In any \(\BB_I\)-extension of
+\(W\), every real of \(W\) has a direct reading relative to every
+ladder system of the extension. In particular \(D\) holds there.
+\end{lemma}
+
+\begin{proof}
+Take a name for \(C\), totalized by a default ladder system if
+necessary, and fix \(r\in W\). For each \(\xi\in\lad\) choose a
+cofinal sequence \(b_i\) there. For each \(j\), restrict the
+\(k\)th value of the named ladder to a finite set with probability
+of a miss less than \(2^{-j-k-4}\), and choose a finite depth by
+which \(b_i\) has been exceeded with failure probability less than
+\(2^{-j-i-4}\). Impose all these requirements and strict increase.
+This is a closed subset of a product of finite sets consisting
+entirely of cofinal ladders. Its probability is at least
+\(1-2^{-j-1}\). Take finite unions through \(j\) to get an
+increasing compact request, with all words \(r\).
+
+In \(W\) take a solution. In the random extension the ladder at
+each fixed \(\xi\) belongs to some one of these compact sets with
+Boolean value one. This holds for all \(\xi\) by taking the meet
+of these values, without intersecting uncountably many sets of
+representatives. At a limit node of the solution take the largest
+of the four required indices \(j\). The corresponding tail passes
+all tests, also on new paths by finite determination. This gives a
+direct reading. Apply Lemma~\ref{atom} to obtain \(D\).
+\end{proof}
+
+
+\section{Listing branches and coloring what remains}\label{random}
+
+We next prepare \(\Phi\) for a random extension. Laver~\cite{Laver}
+developed the specialization argument for random reals. See also
+Switzer~\cite[Theorem~2.7]{Switzer} for wide trees. Lambie-Hanson
+and Stejskalov\'a~\cite[Theorem~5.5]{LHS} show that after adding
+random reals over a model of \(\PFA\), every tree of height and size
+\(\aleph_1\) is B-special in Baumgartner's sense. We give the
+preparation for the particular list and coloring of Definition~\ref{phi}
+from an inaccessible. Treating the list as a list of names avoids
+any cardinal arithmetic assumption on the set of all branch names.
+
+\subsection{A closed forcing after a small random algebra}
+
+For \(|I|\le\mu\), write \(\BB=\BB_I\) and let \(m\) be its measure.
+The positive elements are covered by \(\mu\) linked sets. Indeed,
+approximate a positive event in measure so closely by a finite union
+of basic cylinders that it occupies more than half this union.
+Group events by the approximations. There are at most \(\mu\)
+approximations, and two events in the same group intersect in
+positive measure.
+
+\begin{lemma}\label{split}
+Assume \(\cc>\aleph_1\) and let \(\DD\) be countably closed.
+In the \(\BB\)-extension the ground order \(\DD\) adds no branch
+to any tree on a subset of \(\mu\) in that extension.
+\end{lemma}
+
+\begin{proof}
+Suppose \((b,d)\) in \(\BB\times\DD\) forces a new branch through
+a tree named over \(\BB\). After forcing with \(\BB\) below \(b\),
+two independent copies of \(\DD\) below \(d\) force the two
+corresponding branches to differ. A rectangle forcing equality
+would make the first side decide each membership question, by
+independence of the second side. This would give an old branch.
+
+Commute the product, first using \(\DD\times\DD\). It adds no
+countable sequences of ordinals, so the Baire codes and their
+measures are unchanged and \(\BB\) is still ccc. Below \((d,d)\)
+the condition \(b\) forces disagreement, hence disagreement at
+some fixed countable level, by bounding a name for the first
+difference using ccc. The bound can depend on the two closed
+generics. Thus below \((e,e)\) for any \(e\le d\) we can choose
+two extensions of \(e\) which together decide such a bound.
+
+Repeat along the finite binary strings and fix one countable level
+above all the splitting bounds. Down each ground binary path choose
+a lower bound in \(\DD\), then in the product decide the node
+there by strengthening this lower bound and refining \(b\).
+Record the node and a linked set containing the refined random
+condition. There are only \(\mu\) possible records, so two paths
+give the same record. Their random conditions have a common
+refinement. In the product of the two closed forcings with this
+random condition the nodes agree above their split, a contradiction.
+This argument uses closure only in the original universe.
+\end{proof}
+
+\subsection{Coloring a name by finite approximations}
+
+\begin{lemma}\label{color}
+Suppose \(\BB\) forces that a partial order on a subset of \(\mu\)
+has linearly ordered countable predecessor sets and no uncountable
+chain. There is a ccc forcing producing a specialization name for
+this order over the random algebra, in the sense made precise below.
+\end{lemma}
+
+\begin{proof}
+For distinct labels \(i,j\) let \(p(i,j)\) be the probability that
+both occur and are comparable. At trial \(n<\omega\) use finite maps
+\(g:\mu\rightharpoonup\omega\), ordered by extension, satisfying
+\begin{equation}\label{cost}
+ \sum_{\substack{i\in\dom(g),\ i<j\\ g(i)=g(j)}}p(i,j)
+                     <\frac{1}{n+1}\qquad (j\in\dom(g)).
+\end{equation}
+Here \(i<j\) is the ordinal order of labels. Take the finite support
+product of the trials. A fresh color always permits a new assignment.
+
+We prove the countable chain condition. From an uncountable family fix the finite trials
+used and a common positive margin in all inequalities. Take a
+\(\Delta\)-system of the unions of the finite domains, with matching
+partial maps on the root. Thin so that the petals are successive
+blocks of the same finite size above the root. If they are empty we
+are done. Two petals with all cross probabilities sufficiently small
+give compatible conditions. Indeed new terms are charged only to
+the later petal and their number per inequality is bounded by the
+petal size.
+
+Suppose instead that some \(\epsilon>0\) works for every pair
+of blocks in the sense that there is a cross probability at least
+\(\epsilon\). For fixed \(i\) only countably many labels can have
+positive probability of being strict predecessors of \(i\). This
+uses ccc, since a name for a countable set of ordinals is covered
+by a ground countable set. Fix a uniform ultrafilter on the block
+indices \(\mu\). For each earlier block choose a point \(i\) in it
+and a position in later blocks such that on an ultrafilter-large
+set of \(\beta\)'s
+\[
+                        m(i<_{T} y_\beta)\ge\epsilon ,
+\]
+where \(y_\beta\) occupies the chosen position and \(<_{T}\) is
+the named strict order. This follows by discarding the countably
+many possible reverse comparisons and making a finite choice.
+Restrict to uncountably many chosen \(i\)'s with the same position.
+
+For each such \(i\) take the weak-star ultralimit \(w_i\) in
+\(L^\infty(m)\) of the indicators of \(i<_{T}y_\beta\).
+Equivalently, integrate against each \(L^1\) function and use the
+duality of \(L^1\) and \(L^\infty\). Then \(0\le w_i\le1\),
+\(\int w_i\,dm\ge\epsilon\), and \(w_i\) vanishes where \(i\)
+is absent. On the event that a given finite \(F\) of these points
+is an antichain, \(\sum_{i\in F}w_i\le1\) almost everywhere.
+Test against nonnegative functions supported there, using the
+linearly ordered predecessors of each \(y_\beta\).
+
+In the random extension take the chosen labels with
+\(w_i>\epsilon/2\). This set has finite width bounded by
+\(\lceil 2/\epsilon\rceil\), since a finite counterexample could
+be decided as a ground finite set. It is uncountable with positive
+probability. Otherwise a countable ground set would cover it, although
+each of the uncountably many labels occurs with positive probability.
+A poset of width at most \(k<\omega\) is a union of \(k\) chains.
+Indeed, in the compact space of \(k\)-colorings require distinct
+colors on incomparable pairs. Each finite set of requirements
+is satisfiable by the finite Dilworth theorem.
+This contradicts the hypothesis and proves ccc.
+
+The generic functions \(g_n\) are total and satisfy the inequalities
+on all finite restrictions. In any universe with these same
+probabilities, the probability of a conflict of \(j\) with some
+earlier label at trial \(n\) is at most \(1/(n+1)\), by finite
+unions and countability of \(j\). Thus with Boolean value one
+each present \(j\) has a first conflict-free trial \(n(j)\).
+Assign the color \((n(j),g_{n(j)}(j))\), coded by an integer.
+Comparable labels cannot have the same color.
+\end{proof}
+
+For the trivial algebra this also proves ccc of the ordinary finite
+specializing order of any such tree. Indeed at trial zero the
+constraint is just separation of comparable points. One may restrict
+domains to the actual tree, since any common extension restricts
+to one on the tree.
+
+\subsection{A persistent witness for one table}
+
+Represent a name for a tree by a table of Boolean values for its
+domain, comparison and height relations on \(\mu\). A table is
+valid if it gives a tree with Boolean value one. Similarly code
+the list and the residual coloring by their graphs. In all these
+tests the indices of quantification are fixed ordinals below or
+equal to \(\mu\), or natural numbers.
+
+\begin{lemma}\label{persist}
+In a \(\mu\)-preserving extension, old Baire codes induce a
+measure-preserving embedding of the old algebra into the new,
+preserving all old joins. Validity of old tables and of old list
+and coloring witnesses is absolute between the two universes.
+\end{lemma}
+
+\begin{proof}
+Probabilities of finite Boolean combinations of old Baire codes
+are absolute. For instance start with finite cylinders and induct
+over the well-founded codes, approximating a countable union by
+its increasing finite unions. In a joint computation the change
+in measure is at most the sum of the errors in the finitely many
+arguments. Equivalently each event has a code as a liminf of
+clopens with summable approximation errors, and probabilities of
+finite patterns of these codes are computed by countable limits
+from cylinder measures. This gives the embedding and preservation
+of countable operations. An old join has a countable subjoin
+of equal value by ccc, and the old upper-bound comparisons persist.
+Consequently the image is the join also in the new algebra.
+Apply this at each Boolean operation in the bounded table tests,
+including deletion using indices below a node height. The same
+argument works for inclusion of a subcube by coordinate projection.
+\end{proof}
+
+\begin{proposition}\label{onetable}
+For a valid table on \(|I|\le\mu\), after making \(\cc>\aleph_1\)
+one can add a persistent list and residual coloring by a countably
+closed forcing followed by a ccc forcing. One may include in the
+closed step a collapse of any given nonzero ordinal onto size
+at most \(\mu\).
+\end{proposition}
+
+\begin{proof}
+Work where \(\neg\CH\) holds. Take the set of all \(\mu\)-vectors
+of Boolean values forced to represent a branch or the empty set.
+Every possible branch has such a name, using the empty set outside
+a condition. By countable partial functions on \(\mu\) enumerate
+this set, including the desired ordinal as a separate summand
+whose entries are treated as blanks. This is the closed order
+\(\DD\). In the \(\DD\)-extension, \(\BB\) forces the resulting
+list exhaustive. Indeed, force first with \(\BB\). Lemma~\ref{split}
+says that after the ground collapse every branch was already
+present, and every corresponding old vector is enumerated.
+Commutation is legitimate since \(\DD\) adds no Baire codes.
+
+By Lemma~\ref{residual} the remaining partial order has no
+uncountable chain. Use Lemma~\ref{color} over the collapse extension.
+Its finite inequalities give the required Boolean coloring there
+after adjoining the trial functions. The probabilities used here
+are unchanged by Lemma~\ref{persist}. We need exhaustiveness only
+before forcing with the trials. Afterwards the list and coloring
+themselves persist.
+\end{proof}
+
+\begin{corollary}\label{pfaproof}
+\(\PFA\) implies \(\Phi,\Psi,D\), and hence \(P,Q\).
+\end{corollary}
+
+\begin{proof}
+Under \(\PFA\), \(\CH\) fails by the dense sets for a Cohen real
+avoiding each member of a purported \(\mu\)-list. For an ordinary
+tree use the closed listing step with the trivial algebra, followed
+by finite specialization of the remainder. This is a proper
+two-step forcing. For each \(i<\mu\) require a decision of the
+list entry there. For each node require decisions of all earlier
+list entries up to its height and a color if residual. These sets
+are dense by closure in the first step and density of coloring a
+node in the second. A directed family supplied by \(\PFA\) gives
+a list and a consistent residual coloring, since any two decisions
+have a common strengthening in the family. This yields \(\Phi\).
+Apply Corollary~\ref{solves} and Lemma~\ref{residual} for the rest.
+\end{proof}
+
+\section{One preparation for the joint model and the random extensions}\label{prepare}
+
+We isolate a counting argument that will be used on both sides of
+Theorem~\ref{labels}. Forcings are ordered with stronger conditions
+smaller. A condition is generic for a countable elementary model
+\(M\) if the intersection with \(M\) of each dense set in \(M\)
+is predense below it. We use the usual club of models containing
+the indicated parameters.
+
+\begin{lemma}[Local names]\label{local}
+If \(\PP\) is proper of size at most \(\lambda=\lambda^{\aleph_0}\),
+there is a ground list of at most \(\lambda\) total names which in
+every extension covers all functions from \(\omega\) to \(\lambda\).
+The same holds for reals and for ladders at any fixed countable
+limit.
+\end{lemma}
+
+\begin{proof}
+Use all countable codes of triples \((n,p,\xi)\) with \(p\in\PP\)
+and \(\xi<\lambda\), reading the label of a condition in the generic
+filter at \(n\), with defaults for missing or conflicting answers.
+For any name and condition take a countable elementary model
+containing them and a sequence of maximal antichains deciding
+each value. Pass to a master condition below the given one. The
+countable intersections of the antichains with the model now suffice
+by predensity. This proves coverage densely below every condition.
+For a ladder use ground enumerations of its ordinal and a valid
+default. In this argument predensity for an internal maximal antichain
+follows by applying genericity to its downward closure and taking
+witnesses in the model. The same proof, retaining all ordinal labels
+in the countable traces, shows that proper forcings cover countable
+sets of ordinals by old countable sets.
+\end{proof}
+
+\begin{proposition}\label{joint}
+Let \(\theta\) be strongly inaccessible. There is a proper
+\(\theta\)-cc preparation of size \(\theta\) giving a universe \(W\)
+with \(\omega_2=\theta\) and
+\[
+               W\models\Phi\land\Psi\land D .
+\]
+For every ground cardinal \(\lambda\ge\theta\) with
+\(\lambda^{\aleph_0}=\lambda\), in \(W\) the algebra
+\(\BB_{\lambda\times\omega}\) forces
+\(\Phi\land D\) and \(\cc=\lambda\).
+\end{proposition}
+
+\begin{proof}
+Use a countable support iteration of length \(\theta\).
+Schedule three kinds of requests, each coded by \(\mu\) many bits.
+\begin{enumerate}
+\item For a compact request collapse the size of the stage ordinal
+to at most \(\mu\) by countable conditions, then use
+Lemma~\ref{propercompact} at three regular cardinals between \(\mu\)
+and \(\theta\). For an invalid request just make the collapse.
+\item For a tree table on the trivial algebra, first add the current
+\(\aleph_2\) many Cohen reals by finite conditions, then perform
+Proposition~\ref{onetable} including the stage ordinal in the collapse.
+For an invalid table use just the collapse after the Cohen forcing.
+\item Do the same for a tree table on \(\BB_\mu\).
+\end{enumerate}
+The Cohen step ensures \(\neg\CH\) afresh whenever the splitting
+argument needs it. Each finite procedure is proper. Use Shelah's
+countable support iteration theorem~\cite[Theorem~31.15]{Jech}.
+
+Here are the size and bookkeeping details, also used in
+Section~\ref{ch}. At every bounded stage the prefix has a dense
+presentation of hereditary size below \(\theta\).
+A forcing of size less than \(\theta\) preserves inaccessibility
+there, by the chain condition and the bound
+\(2^{|\PP|\cdot|\alpha|}\) on subset names at infinite
+\(\alpha<\theta\). In particular the set of Boolean branch vectors
+and all orders of the next finite procedure have size below
+\(\theta\) in the respective models. Present the next step on
+an ordinal below \(\theta\), bounding its possible sizes by
+regularity and the small prefix. For names of labels allow all
+mixtures along maximal antichains of the prefix, totalizing by a
+top element. There are fewer than \(\theta\) choices. These names
+suffice by replacing each coordinate by an equivalent name under
+its prefix. Countable supports at any bounded stage keep the
+number of conditions below \(\theta\). At \(\theta\) supports are
+bounded and the presentation has size at most \(\theta\).
+
+For the chain condition use the following form of the
+\(\Delta\)-system argument. For a regular \(\kappa>\mu\) with
+\(\rho^{\aleph_0}<\kappa\) for infinite \(\rho<\kappa\), a
+\(\kappa\)-sequence of countable subsets of \(\kappa\) has a
+\(\Delta\)-subsystem of size \(\kappa\). On indices of cofinality
+\(\mu\), press down a bound for the part below the index, thin to
+a fixed such part, and recursively space the indices beyond all
+previous sets. Apply this at \(\theta\) to the supports, and thin
+to an identical restriction through a prefix covering the root.
+The disjoint tails unite over that prefix. This proves \(\theta\)-cc.
+
+A final table can be named using \(\mu\) antichains of size less
+than \(\theta\), so occurs in a bounded prefix. This applies to
+the trees of finite ladder segments and their bounds, and to
+Boolean tables since each Baire value is given by a countable code
+on coordinates below \(\mu\). Each prefix has fewer than \(\theta\)
+such names. For example reserve \(\theta\) later slots per prefix
+by partitioning \(\theta\) into \(\theta\) unbounded sets. Evaluate
+the names there, with defaults on invalid inputs. Validity of a
+compact table is checked by its finite branching, pruning and
+displayed bounds. Validity of a Boolean table is absolute by
+Lemma~\ref{persist}. Thus no final valid input was skipped as
+invalid, and all the required witnesses persist. The collapses and
+chain condition give \(\omega_2=\theta\).
+
+In \(W\) the trivial tables yield \(\Phi\) itself. Singleton
+compact requests give \(\Psi\) and \(D\) by Corollary~\ref{solves}.
+Thus \(\cc=\theta\) and \(P,Q\) hold together.
+For the further random forcing any name for a tree, made total
+with empty default, uses at most \(\mu\) coordinates in its Boolean
+table. Enlarge to \(\mu\) coordinates and relabel in \(W\).
+The witness prepared for that table gives one for the original
+name by Lemma~\ref{persist}. This proves \(\Phi\) in the random
+extension, and Lemma~\ref{old} gives \(D\).
+
+By Lemma~\ref{local} the preparation preserves
+\(\lambda^{\aleph_0}=\lambda\) for each indicated ground \(\lambda\).
+In \(W\) the random algebra on \(\lambda\times\omega\) has size
+at most \(\lambda\) by countable coding, hence at most \(\lambda\)
+nice names for reals by ccc. The \(\lambda\) coordinate reals
+are pairwise distinct, since each equality event has measure zero.
+This proves the assertion.
+\end{proof}
+
+
+\section{Independent trees along paths}\label{trees}
+
+We turn to the second extension above \(\theta\). Here it is
+essential to have many branches through one tree. At each stage
+we shall use fresh branches to code all reals of the preceding
+universe, and arrange a reading of the same key for all its ladder
+systems. There will be no last stage, since even one more Cohen
+real could introduce a ladder system for which no reading had
+been arranged.
+
+\subsection{Two preparations}
+
+Assume that \(\theta\) is strongly inaccessible,
+\(\lambda>\theta\) and \(\lambda^{\aleph_0}=\lambda\).
+First obtain \(\CH\), if necessary, by countable partial maps
+from \(\mu\) to the old reals, ordered by extension.
+This countably closed forcing adds no reals and has size below
+\(\theta\), so it preserves inaccessibility of \(\theta\), cardinals
+and cofinalities at least \(\theta\), and the countable power
+at \(\lambda\). Denote this intermediate ground by \(V_0\).
+
+In \(V_0\) fix regular \(\tau_j<\theta\) for \(0<j<\theta\)
+strictly increasing with \(j<\tau_j\), and regular cuts satisfying
+\begin{equation}\label{cuts}
+ \mu<a_i<b_i<c_i<\tau_{i+1},\qquad
+ i<a_i,\qquad \sup_{0<j\le i}|H_j|<a_i \quad (i<\theta),
+\end{equation}
+where \(H_j=H(\tau_j)^{V_0}\). Choose the objects recursively
+using inaccessibility. We keep these transitive sets fixed.
+
+Now force with countable partial functions
+\(\lambda\times\mu\to\mu\). The forcing is countably closed and
+\(\omega_2\)-cc by \(\CH\) and the countable \(\Delta\)-system
+argument of Section~\ref{prepare}, thinning also to equal values
+on the root. It preserves all cardinals and cofinalities.
+The columns are pairwise different by density and give at least
+\(\lambda\) subsets of \(\mu\) by coding graphs.
+One column gives \(\diamondsuit_\mu\). For each \(\delta<\mu\)
+decode the entry there by a fixed surjection from \(\mu\) onto
+\(\mathcal P(\delta)\) of \(V_0\). Given a club name and a subset
+name, descend for \(\omega\) steps. Force at each step a club
+point above the preceding column domain and all preceding points,
+then decide the subset up to this point by countable closure.
+The union has no entry at the supremum \(\delta\) of the points
+and forces \(\delta\) into the club. Fill the entry with the
+decided initial segment.
+
+Call the resulting model \(V_1\). It satisfies
+\[
+ \CH,\quad\diamondsuit_\mu,\quad 2^{\aleph_1}\ge\lambda,\quad
+ \lambda^{\aleph_0}=\lambda,\quad
+ \rho^{\aleph_0}<\theta\quad(\rho<\theta).
+\]
+Here \(\theta\) is a regular limit cardinal. Every countable subset
+of \(H_j\) in \(V_1\) belongs to \(H_j\), since the second preparation
+added no countable sequences. Recomputing \(H(\tau_j)\) in \(V_1\)
+could violate the size bound in~\eqref{cuts}.
+
+\subsection{One key for all the branches}
+
+For the argument of Section~\ref{reading} the key has to store
+the pieces of every tree before we choose which bits to write.
+We give the diamond construction needed for this purpose.
+Compare the more general families indexed by branches in Brodsky,
+Rinot and Yadai~\cite[Theorem~5.5]{BRY}. In a node forcing longer
+nodes are stronger conditions.
+
+\begin{lemma}\label{independent}
+In \(V_1\) there is a key \(E\) for \(K=2^{<\mu}\), relabeled on
+\(\mu\), such that for distinct triples \((p,n,d)\) with
+\(p\in2^\mu\), \(n<\omega\), \(d<2\), the corresponding
+\(T(p,n,d)\) are normal splitting trees of height \(\mu\) with
+countable levels, and every finite product on distinct triples
+is ccc.
+\end{lemma}
+
+\begin{proof}
+For each binary segment \(s\) of length \(\alpha<\mu\) build a
+nonempty countable layer \(L_s\subseteq\omega^\alpha\), with
+restriction onto \(L_{s\restr\beta}\) at every \(\beta<\alpha\).
+Start at the empty word and append all natural numbers to each
+old word at successors, for both binary successors. For a path
+\(p\) let \(T_p\) be the union of its layers ordered by initial
+segment.
+
+At limit \(\delta\) use the diamond guess, when valid, for a finite
+nonempty list of distinct segments \(s_l\) of length \(\delta\)
+and a dense subset of the product of their trees below \(\delta\).
+Work on these layers together. Start one chain above each earlier
+node of each tree. There are countably many tasks, to raise each
+chain past each \(\beta<\delta\) and to extend every tuple choosing
+one chain in each tree into the guessed dense set. At any finite
+step the required extensions exist by the projection property and
+density. Take the unions as the new layers. Every tuple of new tops
+extends a member of the dense set. On unmentioned segments just
+perform the covering tasks.
+
+For precision, fix in advance injections into \(\mu\) for the
+countable words and their finite tuples, possible by \(\CH\).
+Use disjoint ordinal codes for the arity, the individual path bits
+at indexed positions and membership of tuples in a proposed dense
+set. At \(\delta\) read the bits below \(\delta\) and inspect only
+tuples of actual earlier nodes on the indicated paths. Ignore
+an invalid guess. To see why this suffices, fix finitely many
+distinct full paths and a maximal antichain in their product.
+Let \(D_0\) be its downward closure in forcing order. For each
+tuple fix an extension in \(D_0\) and an antichain member extended
+by that extension. Encode the paths and \(D_0\) together.
+There is a club of \(\delta\)'s above the separation heights on
+which all path bit codes for positions below \(\delta\), all
+tuple codes below that height on these paths, and the heights
+and codes of their chosen witnesses are below \(\delta\).
+Indeed below each countable height there are only countably many
+such tuples. Close under the resulting countable bounds. At a
+correct guess on this club the initial product sees a dense set.
+Every tuple of new tops therefore extends an antichain member of
+heights below \(\delta\). Any product condition can be extended
+to heights at least \(\delta\), so no other antichain member is
+possible. This proves ccc.
+
+To incorporate the extra indices, turn \((p,n,d)\) into a binary
+path by marking just position \(2n+d\) in the first \(\omega\)
+bits and putting \(p(\beta)\) at \(\omega+\beta\). Its restriction
+to \(\alpha\) is determined by \(p\restr\alpha,n,d\). At each
+\(s=p\restr\alpha\) store for \(n,d\) the resulting layer and
+all comparisons to its words from earlier layers. Use the fixed
+labels of the countable words. Along a full path the unions give
+exactly the required trees. All the data fit in the one key of
+Section~\ref{reading}.
+\end{proof}
+
+Choose \(\lambda\) distinct paths and partition them into
+\(\theta\) blocks of size \(\lambda\), one for each \(i<\theta\).
+Fix once and for all \(u_\delta\) presenting \(E\cap\delta\)
+on \(\delta\), for \(\delta\in\lad\).
+
+\subsection{The forcing for the bits at one stage}
+
+In the extension by the prefix \(\PP_i\) to be defined below,
+suppose every finite product of trees on distinct unused indices
+is ccc. List the prefix reals with repetitions in \(\lambda\) slots
+using Lemma~\ref{local}. Assign the \(i\)th block of paths to these
+slots bijectively. Let \(B_i\) be the finite support product which
+for the real \(r\) assigned to \(p\), at every \(n\), forces with
+\[
+           T(p,n,r(n))\ \times\ \mathop{\rm Spec}(T(p,n,1-r(n))).
+\]
+Here \(\mathop{\rm Spec}\) is finite specialization into \(\omega\).
+Include also \(\Add(\omega,\lambda)\), the finite partial binary
+maps on \(\lambda\times\omega\).
+
+\begin{lemma}\label{block}
+\(B_i\times U_0\) is ccc for every finite product \(U_0\) of
+distinct trees from later blocks, including the empty product.
+\end{lemma}
+
+\begin{proof}
+For a finite set of factors take first the node forcings together
+with \(U_0\). Their product is ccc and preserves ccc of each tree
+to be specialized since the product with that further tree is
+ccc. No product here uses the same tree twice. A cofinal branch through a splitting tree would give an
+uncountable antichain by splitting off the branch at each level.
+Hence the trees to be specialized still have no uncountable chain.
+Their finite specializing orders have product the specializing
+order of the disjoint sum, ccc by the trivial case of
+Lemma~\ref{color}. The finite conditions and their order are
+absolute. This proves the finite product assertion. Thin finite
+supports to a \(\Delta\)-system and use compatibility on the root,
+including the common \(U_0\) factor. Cohen conditions may be thinned
+to pairwise compatible ones in the same argument.
+\end{proof}
+
+\section{A forcing with finite chains at many levels}\label{iteration}
+
+We define \(\PP_\alpha\) for \(0\le\alpha\le\theta\) in \(V_1\).
+At a successor the order over the prefix is a finite chain forcing
+times \(B_i\). The conditions are related to the decorated chains
+of Mohammadpour~\cite[Theorem~2.7]{Moh}. We need a common chain for
+all earlier ladders and compatibility with all future tree products.
+At a limit, finitely many countable sets determine the nodes at
+all levels. Their accumulation levels are part of the condition.
+
+\subsection{Traces}
+
+A generator is \((j,x)\), where \(0<j<\theta\) and \(x\) is a
+countable subset of \(H_j\). Its active levels are
+\[
+ S(j,x)=\cl_{(0,j]}\{k+1:k\in x\cap j\},
+\]
+using ordinal topological closure. Require \(j\in S(j,x)\).
+The trace has node \(x_h=x\cap H_h\) at each active \(h\).
+Since \(x_h\cap h=x\cap h\), this node generates exactly the
+restriction through \(h\). Thus every restriction of a trace
+through an ordinal cut is empty or generated by its last node.
+
+Require \(d(x)=x\cap\mu\in\lad\), the height of every projection.
+At an active successor \(h=i+1\) require that \(x_h\) contain
+\(\mu,a_i,b_i,c_i\) and that \(x_h\cap c_i\) have the shape of
+Section~\ref{compact}. At limit levels only the height requirement
+is imposed. At a common level write \(x<_{h}y\) if
+\[
+                d(x)<d(y),\qquad x\in y,\qquad x\subseteq y,
+\]
+and at a successor require also strict increase of the suprema
+on the four cuts. Membership and inclusion are both useful.
+Membership will put an entire earlier node inside a model, while
+inclusion keeps the elements of a guard there.
+
+A countable elementary model \(M\) containing the construction
+parameters has a trace through \(\alpha\). Its active set is the
+closure of \(\{i+1:i\in M\cap\alpha\}\) in \((0,\alpha]\), with
+nodes \(M\cap H_h\). It is empty or generated by its last node,
+since the set is bounded below \(\theta\), and at an active
+successor \(i+1\) we have \(i\in M\). No requirement that an
+active limit belong to \(M\) is imposed.
+
+\subsection{Conditions and the four rows}
+
+A condition of \(\PP_\alpha\) is a union of finitely many traces
+with last levels at most \(\alpha\), forming a chain under \(<_{h}\)
+at each level. Equal nodes are identified and the choice of
+generators is forgotten. There are also the following data at
+successor levels \(h=i+1\le\alpha\), with only finitely many
+nonempty entries in total.
+\begin{enumerate}
+\item At each node \(x\) and at a formal bottom point, a finite
+decoration \(d_h^*(x)\subseteq H_h\). Every strictly higher node
+at that level must contain all members of the decoration.
+The bottom point is available even when there are no nodes.
+\item At a node \(y\), a finite set of tests \((\dot C,t)\) with
+\(t<d(y)\) and \(\dot C\) one of the prescribed \(\PP_i\)-names
+below. For each lower actual \(x\) with \(d(x)>t\) require the
+forward test for \(x\cap c_i,y\cap c_i\) at \(a_i,b_i,c_i\)
+relative to \(\dot C\), with word \(u_{d(y)}\).
+\item An entry of \(B_i\), given by a ground label for the
+finite data of the condition. An absent entry denotes the top.
+\end{enumerate}
+Every check involving a name at \(i+1\) must be forced by the
+restriction through \(i\). Extend by adding nodes, enlarging
+decorations and test sets, and strengthening the block conditions
+as forced by the stronger prefix. All trace, decoration and label
+data belong to \(V_1\). In particular a label for a block specifies
+the finite indices, nodes, colors and Cohen bits. One can decide
+the finitely many required bit choices by strengthening the prefix.
+Distinct ladder names may be kept as distinct labels even when
+their evaluations coincide.
+
+At stage \(i\) use the inductive assumptions that \(\PP_i\) is
+proper and of size at most \(\lambda\). Lemma~\ref{local} gives
+the list for \(B_i\) and lists of names for individual ladders.
+Fix a default system. Replace its rows on any set of at most four
+members of \(\lad\) by names from these lists. Use all resulting
+names, at most \(\lambda\) in number. In a prefix extension, given
+a system \(C\) and an upper node \(y\), one label agrees with \(C\)
+at the ordinals
+\begin{equation}\label{rows}
+            d(y),\quad\otp(y\cap a_i),\quad
+                 \otp(y\cap b_i),\quad\otp(y\cap c_i).
+\end{equation}
+Use one replacement for coincident ordinals. The label works for
+\emph{every} lower node, including nodes inserted later. This is
+the point which removes the need to count full ladder names.
+
+\subsection{Restrictions and successor quotients}
+
+\begin{lemma}\label{splice}
+Restriction through \(\beta\le\alpha\) is a projection onto
+\(\PP_\beta\) with the natural complete inclusion. If \(G_i\)
+is \(\PP_i\)-generic, the quotient at \(i+1\) is forcing equivalent
+to \(Q_i\times B_i\), where \(Q_i\) consists of the finite chains,
+decorations and tests at level \(i+1\) described above, with
+the following allowed nodes. A ground node is allowed if it
+generates a legal trace and its trace through \(i\), without
+extra data, belongs to \(G_i\).
+\end{lemma}
+
+\begin{proof}
+For a condition \(q\), each tail generator projects to a trace
+already present in \(q\restr\beta\). Any stronger prefix therefore
+unites with the old tail. Induct on the levels. At successors the
+same tail checks are still forced by the stronger prefix, and at
+limits all requirements are on the retained projections. This
+also gives a condition represented by finitely many generators,
+using those of the new prefix and the old generators reaching
+above it. At the top level of the quotient finitely many allowed
+nodes have their earlier traces covered by one member of \(G_i\).
+All true finite tests and block requirements are forced by a
+member of \(G_i\), which can be taken below these traces by
+directedness. Thus the finite data lift. The same argument lifts
+a common extension below specified representatives, retaining
+their prefixes. Forgetting the prefix gives the asserted quotient.
+\end{proof}
+
+\subsection{The chain conditions}
+
+We make the induction explicit. At \(\alpha<\theta\) we prove
+\(\PP_\alpha\) is \(a_\alpha\)-cc, at \(\theta\) that it is
+\(\theta\)-cc. At every stage we prove properness, preservation of
+ccc of finite products of distinct unused trees and size at most
+\(\lambda\). The model argument for the two preservation assertions
+is in Section~\ref{master}. There is no dependence on properness
+of a stage to choose labels for that same stage.
+
+The size bound follows at once from finite generation. There are
+at most \(\theta\) generators by~\eqref{cuts} and the countable
+power bounds in \(V_1\), and at most \(\lambda\) choices for each
+extra entry using earlier stages. For a successor \(i+1\), the
+\(a_i\)-cc preserves regularity of \(a_i,b_i,c_i,a_{i+1}\).
+In the prefix extension \(Q_i\) is a union of fewer than
+\(a_{i+1}\) centered sets. Fix just the nodes and decorations,
+of which there are fewer than \(a_{i+1}\) possibilities by
+\eqref{cuts} and \(H_{i+1}\)'s closure under countable subsets in
+\(V_1\). Tests on identical nodes unite freely. Lemma~\ref{block}
+now gives \(a_{i+1}\)-cc for the quotient, hence for the two steps.
+
+At a nonzero limit \(i<\theta\), fewer than \(a_i\) finite
+generating families are possible, including generators at \(i\).
+In a proposed antichain of size \(a_i\) thin to identical traces.
+By regularity and \(i<a_i\) bound all extra data through some
+\(\beta<i\) on a subfamily of the same size. Compatible restrictions
+through \(\beta\) then suffice, since the remaining bare traces
+are identical. The earlier chain condition gives such a pair.
+
+At \(\theta\) apply the countable \(\Delta\)-system argument to
+the active levels together with levels of extra data. Bound the
+root by \(\beta<\theta\). The \(a_\beta\)-cc gives two compatible
+restrictions. Over a common strengthening unite their disjoint
+tails. Each projection through the cut has been kept, and each
+later check is preserved as in Lemma~\ref{splice}. This proves
+the final chain condition.
+
+
+\section{Amalgamation at successors and limits}\label{master}
+
+Throughout the induction take countable elementary submodels of
+sufficiently large structures, containing the defining sequences,
+orders and forcing relations in use. One may take nested ambient
+structures so all elementary submodels chosen inside another
+structure refer to a fixed smaller one. For each \(\alpha\) let
+\(U_0\) range over the ground finite products of distinct trees
+in blocks with indices \(\ge\alpha\), including the trivial product.
+
+\begin{proposition}\label{masterprop}
+Suppose \(\alpha,U_0\in M\). If \(q\in\PP_\alpha\) contains the
+trace of \(M\) through \(\alpha\), then \((q,s)\) is generic for
+\(M\) in \(\PP_\alpha\times U_0\) for every \(s\in U_0\).
+Moreover every \(p\in\PP_\alpha\cap M\) can be extended by adding
+this trace without extra data.
+\end{proposition}
+
+The last assertion holds directly. The support of \(p\) is countable
+and belongs to \(M\), hence is contained in \(M\). Any active
+successor is active in the model trace. Any active limit of \(p\)
+is approached by its active successors in \(M\), so is active there
+as well. At a common level \(h\) each old node lies in \(M\cap H_h\)
+and is a subset thereof, since it is countable and belongs to
+\(H_h\). Heights and cut suprema are strictly smaller than those
+of the model node by elementarity. Finite decorations are contained
+in that node. The new nodes impose no tests.
+
+The proposition implies properness by taking \(U_0\) trivial.
+It also implies preservation of ccc of \(U_0\). Given a name
+for a maximal antichain and a condition \(p\) forcing this, take
+\(M\) containing the data and add its trace to \(p\). Below \(p\)
+the pairs deciding an antichain member extended by their
+\(U_0\)-coordinate are dense, by maximality. Include the pairs
+incompatible with \(p\) on the first coordinate to get a dense
+set in \(M\). If a stronger condition forced a member outside
+\(M\), decide it to be \(s\), and apply the proposition at that
+strengthening paired with \(s\). A compatible internal pair would
+give a distinct compatible antichain member, impossible. Thus the
+antichain is forced countable below the master. The zero stage of
+the proposition follows from ccc of the ground products.
+
+\subsection{A test at an internal node can be external}
+
+Fix \(\alpha=i+1\in M\). Work in \(V_1[G_i]\) with the prefix
+master in \(G_i\). Put \(N=M[G_i]\) and \(m=M\cap H_{i+1}\).
+Then \(N\) is elementary in the corresponding extension structure
+and \(N\cap V_1=M\) on the ground objects under discussion.
+For the latter assertion take maximal antichains deciding the
+ground value of a name in \(M\), with defaults off the event of
+such a value. Master genericity puts a decision in \(M\).
+Elementarity follows in the same way by taking names for witnesses
+in the ground structure. By Lemma~\ref{splice}, \(m\) is an allowed
+node and \(N\cap c_i=m\cap c_i\).
+
+We prove that for any ccc order \(S\in N\), every
+\((q,s)\in Q_i\times S\) with \(m\) in the chain is generic for
+\(N\). Take any strengthening, still denoted \((q,s)\), and a dense
+\(D_0\in N\). The nodes strictly below \(m\) are members of \(m\),
+and their decorations and the bottom decoration are finite subsets
+of \(m\). Form \(q_0\in N\) from those lower nodes and decorations,
+including the bottom, dropping \emph{all} tests. A test at such a
+node could have a label outside \(N\). We must arrange that it
+survives any insertions made in meeting \(D_0\).
+
+For every actual old node \(x\le_{i+1}m\), including \(m\), choose
+a finite guard \(b_x\subseteq x\cap c_i\) for all tests at nodes
+\(z\ge_{i+1}m\) strictly above \(x\) triggered at \(x\).
+For each such test \(x\) passes by validity. Take the union of
+the individual guards from Lemma~\ref{sim}. In particular guards
+at lower nodes protect against tests at \(m\) itself. At \(m\)
+only tests strictly higher up are covered. All guards belong to
+\(N\).
+
+In \(N\) form the family of projections \(R\cap c_i\) of countable
+elementary \(R\) containing \(Q_i,S,D_0,q_0\), the cuts and these
+guards, using a fixed intermediate structure. Apply Lemma~\ref{sim}
+against \(m\cap c_i\) to the finitely many systems tested at \(m\),
+all with word \(u_{d(m)}\). At a cut use the finite set of ladders
+occurring there, or a singleton if the test list is empty. Take
+\(R\in N\) with passing projection, hence \(R\subseteq N\).
+It need not be an allowed ground node. Take a guard
+\(b\subseteq R\cap c_i\) for the simultaneous tests there.
+It belongs to \(R\), and \(b_m\subseteq R\).
+
+In \(R\) strengthen \(q_0\) by placing \(b_x\) in the decoration
+immediately preceding each actual \(x\) of \(q_0\), and \(b\cup b_m\)
+in the last decoration, using the bottom when needed. Call this
+\(q^*\). Each new requirement lies in the next old node when
+there is one. Outside \(R\) restore the dropped tests to \(q^*\),
+obtaining \(q^+\). They are legal since the lower nodes have
+not changed.
+
+\headerline{Reflecting the insertions}
+Take \((v,t)\in D_0\) below \((q^+,s)\).
+If \(q_0\) has a greatest actual node \(l\), retain the finite
+set \(F\) of \emph{all} nodes of \(v\) strictly below \(l\).
+Each is a member of the countable set \(l\in R\), so \(F\in R\).
+If there is no \(l\), omit this requirement. In \(R\) form
+\[
+ A_0=\{t'\in S:\exists v'\le q^*\ ((v',t')\in D_0
+              \text{ and the nodes of }v'\text{ below }l\text{ are }F)\}.
+\]
+This set contains \(t\). Choose in \(R\) an antichain contained in
+\(A_0\) maximal there for incompatibility in \(S\). It is countable,
+hence contained in \(R\). Some member \(t'\) is compatible with
+\(t\) and therefore with \(s\). By elementarity choose its witness
+\(v'\) in \(R\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=1cm,y=.78cm,font=\small]
+\draw[grayline,very thick] (0,0)--(0,4.65);
+\draw[accent,line width=1.15pt] (0,.12)--(0,1.5);
+\draw[accent,dashed,line width=1.15pt] (0,1.5)--(0,3.35);
+\foreach \i/\t in {0.12/{x_0},1.5/{l},3.35/{m},4.65/{z}}{
+ \fill[ink](0,\i) circle (2.45pt);
+ \node[left] at (-.12,\i) {\(\t\)};
+}
+\foreach \i in {.56,1.04,2,2.54,2.88}{
+ \draw[accent,fill=white,line width=.7pt](0,\i) circle (2.4pt);
+}
+\node[anchor=west,align=left] at (.55,.8) {Below \(l\), reflect the exact set of nodes.\\
+The restored tests see the same insertions.};
+\node[anchor=west,align=left] at (.55,2.42) {Above \(l\), new nodes contain \(b\cup b_m\).\\
+They lie inside \(R\), which passes the tests at \(m\).};
+\node[anchor=west,align=left] at (.55,4.02) {At \(m\), the guard \(b_m\) protects tests\\at higher nodes such as \(z\).};
+\end{tikzpicture}
+\caption{Amalgamation at one level. Solid points are old nodes.
+Open points indicate possible insertions from the reflected condition.}
+\label{fig:master}
+\end{figure}
+
+Unite \(v'\) and \(q\). The nodes of \(v'\) are ground objects in
+\(N\), hence members of \(m\) and subsets of it. Their heights
+and cut suprema are strictly below those of \(m\). Their decorations
+are contained in \(m\). The lower nodes and decorations of \(q\)
+were retained. All tests of \(v'\) remain valid when higher nodes
+are appended. The dropped tests of \(q\) below \(m\) hold because
+the entire pattern below \(l\) agrees with that in \(v\).
+
+For an insertion in an old interval ending at \(x\le_{i+1}l\),
+the preceding decoration puts \(b_x\) in the insertion. If it
+triggers a test at or above \(m\), so did \(x\), and the guard
+applies. Every new node above \(l\), or every new node if \(l\)
+is absent, contains \(b\cup b_m\) and is contained in \(R\cap H_{i+1}\).
+Its projection passes the tests at \(m\) by the guard at \(R\cap c_i\),
+and the triggered tests strictly higher up by the guard at \(m\).
+This proves compatibility with the member \((v',t')\) of \(D_0\cap N\).
+
+\headerline{Return to the ground}
+Use \(S=B_i\times U_0\), ccc by Lemma~\ref{block} and the induction
+hypothesis. For a dense set of ground pairs in \(M\), take in
+the prefix extension the images of its members with prefix in
+\(G_i\). This set is dense in the quotient product. Indeed below
+any prefix lifting a proposed quotient condition the projections
+of such refinements are dense, by splicing and ground density.
+The image family belongs to \(N\). A member found in \(N\) has
+a ground representative in \(N\) by elementarity, hence in \(M\).
+Compatibility lifts by Lemma~\ref{splice}. Equivalently, decide
+this representative and a common refinement below a stronger
+prefix. This proves Proposition~\ref{masterprop} at \(i+1\).
+
+\subsection{Comparing the traces at a limit}
+
+Let \(\alpha\in M\) be a nonzero limit, \(q\) contain the model
+trace, and \(\gamma=\sup(M\cap\alpha)\). This is a limit of
+cofinality \(\omega\) with \(\gamma<\theta\), possibly \(\alpha\)
+itself. The active set \(S_M\) of the model trace ends at \(\gamma\).
+Fix a finite generating family of \(q\).
+
+We find \(\beta\in M\cap\alpha\), \(0<\beta<\gamma\), and a
+condition \(e\in M\) without extra data, weaker than \(q\), with
+the following property for \(r\in M\cap\PP_\alpha\):
+\begin{equation}\label{cut}
+     r\le e,\quad r\restr\beta\text{ compatible with }q\restr\beta
+               \quad\Longrightarrow\quad r\text{ compatible with }q .
+\end{equation}
+First take \(\beta\) above every level in \(M\) below \(\gamma\)
+carrying extra data of \(q\). The level \(\gamma\) itself has no
+extra data. For each generator with active set \(S\) such that
+\(\sup(S\cap S_M)<\gamma\), increase \(\beta\) past that bound.
+Only finitely many increases are needed. Every remaining generator
+has level \(\gamma\) by closedness.
+
+If such a generator has smaller height than the model trace,
+its node \(x_\gamma\) at \(\gamma\) is a member of \(M\cap H_\gamma\)
+by comparison there. In this case \(\gamma\in M\).
+Indeed \(\gamma\) is a limit point of \(x_\gamma\cap\theta\)
+by the definition of activity at a limit. The set of limit points
+of this countable set of ordinals is countable and belongs to
+\(M\), so all its elements are in \(M\). Thus the whole restriction
+of this generator through \(\gamma\) belongs to \(M\), being
+computed from \((\gamma,x_\gamma)\). Take for \(e\) the union of
+these smaller restricted traces. It is a finite union in \(M\).
+
+For \(r\) as in~\eqref{cut}, every active level of \(r\) is in
+\(M\) and in \(S_M\), as in the proof that one can add the model
+trace. At a common active level above \(\beta\) the smaller
+\(q\)-nodes are already in \(e\), since height is constant along
+a trace. Every \(r\)-node is strictly below the model node.
+Thus the chains unite. The decorations of \(r\) are included
+in the model node and tests look only downwards. There are no
+\(q\)-extras at levels of \(r\) above \(\beta\), including levels
+with just a block or bottom decoration. At levels unique to one
+tail the checks persist over stronger prefixes. Uniting over the
+common prefix strengthening now proves~\eqref{cut}.
+
+For dense \(D_0\in M\) in \(\PP_\alpha\times U_0\), form in \(M\)
+the following dense subset of \(\PP_\beta\times U_0\). Include
+pairs whose prefix is incompatible with \(e\restr\beta\), and
+all pairs \((r\restr\beta,t)\) with \((r,t)\in D_0\) and \(r\le e\).
+For density in the compatible case first splice with \(e\),
+then use \(D_0\). The restriction of the model trace is the model
+trace through \(\beta\). The inductive assertion there gives a
+pair in this dense set in \(M\) compatible with
+\((q\restr\beta,s)\). The incompatible alternative is excluded
+by \(q\le e\). Take a witnessing \((r,t)\in M\) by elementarity
+and apply~\eqref{cut}. This finishes the limit proof and the
+simultaneous induction.
+
+\subsection{What the generic chains read}
+
+\begin{proposition}\label{pathend}
+The order \(\PP_\theta\) in \(V_1\) forces
+\(\Psi\land\cc=\lambda\), preserves \(\omega_1\) and all cardinals
+and cofinalities at least \(\theta\), and makes \(\theta=\omega_2\).
+\end{proposition}
+
+\begin{proof}
+At level \(i+1\) the generic chain covers \(H_{i+1}\). For any
+one element and condition take a model containing both and add
+its trace. Thus the chain has order type \(\mu\) by its strictly
+increasing heights and their coverage. It is continuous. Given a
+node \(y\) and \(z\in y\), insert \(z\) in the decoration immediately
+preceding \(y\) in the current finite chain, using bottom if
+necessary. This is legal by inclusion. If \(y\) occurs at a
+nonzero limit position in the generic chain, there must be an
+intervening earlier node, which contains \(z\).
+
+In the quotient at that level, below the occurrence of \(y\), any
+test label may be added there with threshold bounding all current
+lower heights and strictly below \(d(y)\). For each prefix system
+\(C\) choose a label agreeing on~\eqref{rows}. At a limit node
+the earlier heights tend to \(d(y)\) by continuity. The projected
+generic chain therefore reads \(E\) for this \(C\). The same
+chain works for all systems in the prefix extension, since the
+quotient generic meets every one of these dense sets. At this
+stage \(c_i\) has size \(\mu\), as do all the smaller uncountable
+cuts. The block \(B_i\) gives the paths and certificates~\eqref{bit}
+for every prefix real. These statements persist by bounded
+verification and preservation of \(\mu\).
+
+Every final real and ladder system occurs in a bounded prefix,
+by the \(\theta\)-cc, bounded supports and regularity of \(\theta\).
+Indeed \(\mu\) antichains deciding all entries use fewer than
+\(\theta\) conditions. Their supports have a common bound, so the
+complete prefix there suffices to recover the entries. Take a
+stage past the appearance of both. The preceding reading
+and path witnesses give \(\Psi\). As \(i<c_i\) for every \(i\),
+the collapses are cofinal in \(\theta\), and the final chain
+condition preserves \(\theta\) and larger cardinals and cofinalities.
+The Cohen factor of the first block gives \(\lambda\) distinct
+reals. Lemma~\ref{local} applied to the final proper order gives
+the reverse inequality.
+\end{proof}
+
+Propositions~\ref{joint} and~\ref{pathend}, with the two
+preparations of Section~\ref{trees} on the path side, prove the
+forcing assertions of Theorem~\ref{moore}. In particular both
+\(\Phi,\Psi\) hold already in \(W\) at the joint target.
+For \(\lambda>\theta\) the random extension has \(\Phi\land D\)
+and the path extension has \(\Psi\land\neg\CH\). This proves
+Theorem~\ref{labels} except at \(\mu\).
+
+
+\section{The two extensions with the continuum hypothesis}\label{ch}
+
+Assume \(\theta\) is strongly inaccessible. We give two separate
+iterations over the original ground. Only the one for \(P\)
+will use measurables. For \(Q\) the three kinds of steps are
+especially simple. Two write finite words, and the third collapses
+a prescribed ordinal to size at most \(\mu\). There is no need to
+know the size of \(2^{\aleph_1}\) or to start with \(\CH\).
+
+We use two different preservation theorems of Asper\'o, Larson
+and Moore. A totally proper forcing is proper and adds no reals,
+equivalently in this context admits extensions bounding generic
+filters on countable models. It adds no countable sequences of
+ordinals, by countable covering and coding. A suitable tower
+\((M_\xi:\xi<\alpha)\) consists of countable elementary models
+of a common sufficiently large structure, continuous at limits,
+with each preceding segment a member of the next model. We take
+the posets with their defining data, which may be included as
+tags. Genericity for the tower means genericity for every model
+in it. The property of admitting such extensions of conditions
+in the first model for every countable tower is
+\((<\omega_1)\)-properness.
+
+\subsection{Where measurability is used}
+
+\begin{proposition}\label{firstch}
+If \(\theta\) is also a limit of measurable cardinals, one can
+force \(A\land\CH\), preserving
+\(\mu\), making \(\theta=\omega_2\) and preserving all cardinals and
+cofinalities at least \(\theta\).
+\end{proposition}
+
+\begin{proof}
+First obtain \(\CH\) by the small countably closed forcing of
+Section~\ref{trees} if needed. A tail of the measurables below
+\(\theta\) survives. Indeed at any stage with a prefix of size
+below \(\theta\), a ground measurable above that size remains
+measurable. Present the forcing below the critical point and lift
+the ultrapower embedding using the same generic filter. The
+derived measure in the extension measures the new subsets as well.
+
+In the resulting ground use a countable support iteration of
+length \(\theta\). At stage \(i\) choose three increasing measurable
+cardinals \(\kappa_0<\kappa_1<\kappa_2<\theta\) above \(i\) and
+the size of the prefix presentation. Use the forcing of
+\cite[\S4, pp.~21--22]{ALM} for one pair \(g,C\) with these cuts.
+We recall exactly the inputs used. The step adds the codes for
+the restrictions of \(g\) and a reflecting sequence witnessing
+their reversed reading, collapsing \(\kappa_2\) to size \(\mu\).
+The codes are chosen in the forcing, as in \cite[Remark~4.4]{ALM}.
+Each of the three cuts has cofinality \(\mu\) after the
+step. Its size becomes \(\mu\), and total properness of the
+step precludes a new countable cofinal sequence. Thin to a
+good filtration as in Section~\ref{mixed}. On the club used
+there the original index is the height, so the code for the
+restriction at that index is exactly the word required by \(A\).
+By \cite[Lemmas~4.2 and~4.3]{ALM} the step is
+\((<\omega_1)\)-semiproper and, over a totally proper prefix,
+the two-step iteration is \(1\)-semi-complete in their
+Definition~3.7. The collapse gives
+\[
+                    \PP_{i+1}\forces |\PP_i|\le\aleph_1
+\]
+for the actual presentation being iterated. Here \(1\)-semi-completeness is the lifting condition of
+Section~\ref{lift} below with a two-model tower and semigeneric
+lower bounds, which preserve the models' countable ordinals.
+These are the three hypotheses of \cite[Theorem~3.10]{ALM} with parameter \(1\).
+Apply it inductively at each length to get total properness.
+We use the explicit countable support version in the discussion
+immediately preceding their Theorem~3.8 on p.~14. We do not
+apply Theorem~3.8 itself to countable supports.
+
+The prefix size induction of Proposition~\ref{joint} applies.
+The individual orders on countable sequences of subsets of
+\(\kappa_2\) have size below \(\theta\) by remaining inaccessibility.
+One can use the presentations by mixtures there throughout,
+including for the size test just displayed. Equivalently, when
+taking names one chooses a set of representatives modulo forced
+equality, with a default top. Every total name is represented.
+The final \(\theta\)-cc follows by the same support argument.
+There are fewer than \(\theta\) names per bounded prefix for
+subsets of \(\mu\) and ladder systems in the indicated presentations.
+Schedule each pair later, replacing conditionally invalid inputs
+off their validity event by a fixed instance. Every final pair
+appears by bounded capture. The readings persist since \(\mu\)
+is preserved. Their triples, once collapsed to size \(\mu\),
+stay below \(\omega_2\). The cofinal collapses give
+\(\theta=\omega_2\), and total properness retains \(\CH\).
+\end{proof}
+
+This completes the case of \(P\) with \(\CH\). We start again
+in \(V\) for \(Q\). In fact \(A\) must fail in any model of
+\(B\land\CH\), by Lemma~\ref{alm}.
+
+\subsection{One forcing for two kinds of words}
+
+Fix \(C\) and nonempty sets \(Z_\delta\subseteq 2^\omega\)
+for \(\delta\in\lad\). Let \(T(C,Z)\) consist of all maps
+\(q:\eta\to 2^{<\omega}\), \(\eta<\mu\), such that at every
+\(\delta\in\lad\) with \(\delta\le\eta\), the words along
+\(C_\delta\) write a real in \(Z_\delta\). Order by end extension.
+The two applications use the following choices.
+\begin{itemize}
+\item For \(U\), given \(X\), take the reals with \(X_\delta\)
+as one of their columns.
+\item For \(B\), given a triple and a good filtration, take the
+diagrams in Section~\ref{mixed} for which \(d(N)>\delta\).
+These exist by choosing a limit node sufficiently far along the
+filtration and a cofinal sequence below its index.
+\end{itemize}
+The order has size at most \(\cc\), is closed under initial
+segments and allows finite changes. Lengths above any given
+countable ordinal are dense. To extend from \(\eta\) to
+\(\eta'>\eta\), enumerate the limits in \((\eta,\eta']\) in
+order type at most \(\omega\). For each in turn write increasingly
+long prefixes of a chosen real in \(Z_\delta\) along its ladder,
+omitting points below \(\eta\) and points already used.
+Only finitely many are lost, since distinct ladders have finite
+intersection. Fill remaining positions arbitrarily. The generic
+union therefore gives the required function. In the diagram case
+each written real already has witnesses in the model of the step.
+
+\begin{lemma}\label{tower}
+\(T(C,Z)\) is \((<\omega_1)\)-proper.
+\end{lemma}
+
+\begin{proof}
+We give the finite prescription argument, following
+\cite[Lemmas~3.4--3.5]{ALM}. Let \(M\) be countable elementary,
+\(\delta=M\cap\mu\) and \(q\in M\) a condition. Prescribe words
+on a cofinal set \(D\subseteq\delta\) of order type \(\omega\)
+beyond the domain of \(q\), allowing finitely many additional
+compatible prescriptions on unused positions. There is a descending
+sequence of internal conditions starting with \(q\), meeting all
+dense sets in \(M\), whose union has length \(\delta\) and respects
+the prescriptions. For one dense set \(E_0\in M\) take in \(M\)
+a countable elementary submodel \(L\) of an intermediate structure,
+with the current condition, the order and \(E_0\) all in \(L\).
+Below \(\nu=L\cap\mu\) there are only finitely many remaining
+prescriptions. This finite data belongs to \(L\). In \(L\) extend
+past them, make the finite changes, then extend into \(E_0\).
+The result has length below \(\nu\), so no further prescribed
+point has been crossed. Repeat, including dense length requirements.
+Only closure of \(L\) under witnesses for these extensions and
+finite operations was needed. The union satisfies all tests below
+\(\delta\), and is a condition if the test at \(\delta\) holds.
+
+For a tower \((M_\xi:\xi\le\alpha)\) put
+\(\delta_\xi=M_\xi\cap\mu\). We induct on \(\alpha\), obtaining
+an extension of length \(\delta_\alpha\) with initial segments in
+each model meeting its dense sets, while respecting any prescribed
+finite set of words at unused positions below \(\delta_\alpha\).
+For \(\alpha=0\) use the preceding construction, prescribing
+increasingly long prefixes of any \(z\in Z_{\delta_0}\) on
+a tail of \(C_{\delta_0}\) past the finite prescriptions.
+At a successor take the earlier solution inside \(M_\alpha\)
+by elementarity, with the finite prescriptions below its length.
+Apply the one-model argument to continue it, handling the
+remaining prescriptions and the top ladder. The earlier tower
+and the relevant finite data belong to \(M_\alpha\).
+
+At a limit take \(\alpha_n\) strictly increasing to \(\alpha\).
+Prescribe the top ladder as before, ignoring finite conflicts
+in favor of the given prescriptions. Apply induction first
+through \(\alpha_0\), then on the successive segments
+\((\alpha_n,\alpha_{n+1}]\), starting each with the preceding
+condition. At a step ending at \(\alpha_n\) choose the result
+in \(M_{\alpha_n+1}\) by elementarity. The initial segment of
+the tower is there, as are the starting condition and the finitely
+many needed prescriptions below \(\delta_{\alpha_n}\). The
+segments have last index in their enumeration below \(\alpha\).
+The union meets the dense sets also of \(M_\alpha\) by continuity
+and passes the top test by construction. Towers of limit length
+without a last model can be extended by their union.
+\end{proof}
+
+\subsection{One lift for all lower bounds}\label{lift}
+
+For a totally proper prefix \(\PP\) which is \((<\omega_1)\)-proper,
+we use \(\omega\)-completeness of a two-step iteration in the sense
+of \cite[Definition~3.2]{ALM}. Given a suitable tower
+\((N_i:i<\omega)\), a generic filter \(G\subseteq\PP\cap N_0\)
+for \(N_0\), and \((p,\dot q)\in N_0\) with \(p\in G\), one must
+find a single generic lift \(G^*\) on the two steps in \(N_0\),
+containing this pair and projecting to \(G\). Every tower-generic
+lower bound \(r\) of \(G\) must force a lower bound for the lifted
+quotient filter. In particular the choice of the lift precedes
+the choice of \(r\).
+
+\begin{lemma}\label{complete}
+For either of the two specified choices of \(Z\), made from
+names in the prefix forcing \(\PP\), the iteration \(\PP*T(\dot C,\dot Z)\) is
+\(\omega\)-complete under these prefix hypotheses. The same holds
+for the step collapsing a nonzero ordinal \(i\) by countable
+initial segments of a map from \(\mu\) onto \(i\).
+\end{lemma}
+
+\begin{proof}
+Set \(\delta_j=N_j\cap\mu\), \(\delta=\delta_0\).
+In the word cases \(G\) decides \(\dot q\) to be a sequence
+\(q\in N_0\) of length below \(\delta\), since the prefix adds
+no reals. We first find one real \(z\) in the ground such that
+\[
+      r\forces z\in\dot Z_\delta
+      \quad\text{for every tower-generic lower bound }r\text{ of }G .
+\]
+For lists, take \(z\) whose columns enumerate the reals of \(N_1\).
+Indeed \(\delta\in N_1\) since \(N_0\in N_1\). The name
+\(\dot X_\delta\) belongs to \(N_1\) and is forced to have a ground
+value. Apply \(N_1\)-genericity to a maximal antichain deciding
+that value. Thus \(r\forces\dot X_\delta\in N_1\cap 2^\omega\).
+Different lower bounds can give different columns.
+
+For diagrams we spell out the argument of
+\cite[Lemma~3.6]{ALM}. The filter \(G\) decides the ordinal
+triple \(a,b,c\) in \(N_0\). Put
+\[
+       X_j=N_j\cap c,\qquad \nu=\sup_{j<\omega}\delta_j,
+       \qquad N=\bigcup_{j<\omega} X_j .
+\]
+The heights \(\delta_j\) increase strictly, so \(d(N)=\nu>\delta\).
+Use any of the specified numberings of \(N\) to code these fixed
+sets by \(z\). Every such \(r\) forces
+\[
+          \dot Y_{\delta_j}=X_j\quad(j<\omega),\qquad
+          \dot Y_\nu=N .
+\]
+To see this, in a generic extension containing \(r\) the model
+\(N_j[G_{\PP}]\) has the same ordinals as \(N_j\), by master
+genericity. Each earlier node belongs to that model and is countable
+there, so is included in \(X_j\). Conversely, each element of
+\(X_j\) is covered at some index in the model by elementarity.
+Use continuity first at \(\delta_j\), then at \(\nu\). This
+establishes the required diagram before the lower bound is chosen.
+
+In both cases \(r\forces\dot C_\delta\in N_1\cap{}^\omega\delta\),
+by the same antichain argument, coding a ladder by a real with
+an enumeration of \(\delta\) in \(N_1\).
+
+Choose a cofinal set \(D\subseteq\delta\) of order type \(\omega\)
+beyond the domain of \(q\), almost containing every ladder on
+\(\delta\) in \(N_1\). Enumerate those ladders and take from the
+\(n\)th its tail above the \(n\)th term of one fixed increasing
+cofinal sequence beyond the domain. The union meets every bounded
+initial segment in a finite set and contains the required tails.
+Prescribe on \(D\) successively longer prefixes of \(z\).
+
+Collapse \(N_0\) and interpret the prefix names there by the
+image of \(G\). The internal conditions of the word forcing
+are actual countable sequences of words of length below \(\delta\).
+Apply the first paragraph of Lemma~\ref{tower} to the internal
+order, with the external prescriptions on \(D\). Here is the detail needed inside
+the collapse. For each internal dense set and current condition
+the internal model supplies a countable set of conditions
+and ordinals closed under witnesses to length extension, finite
+changes and extension into that dense set. Take it also closed
+under enumerations of its countable ordinals, successors and
+lengths. Its ordinals below the internal \(\omega_1\) have
+supremum strictly below \(\delta\), since the model regards it
+as countable. The finite prescriptions below this supremum
+can therefore be met inside that set, exactly as in the one-model
+argument. Meeting all internal dense sets produces a quotient
+generic over the collapsed model. Pull it back to a filter \(G^*\)
+on pairs in \(N_0\) by requiring that the first coordinate belong to
+\(G\) and the interpretation of the second belong to this quotient
+filter. A dense set of pairs in \(N_0\) projects over \(G\) to a
+dense set in the internal quotient, by the forcing theorem there.
+Thus \(G^*\) is generic for \(N_0\), contains the prescribed pair
+and projects to \(G\).
+
+For any \(r\) as above, in a generic extension containing \(r\)
+the internal conditions agree with their actual interpretations,
+by the dense decisions of countable ground sequences in \(G\).
+The union of the lifted conditions has length \(\delta\), passes
+all earlier tests by its initial segments, and writes \(z\) along
+the actual \(\dot C_\delta\) by almost containment. Since
+\(z\) belongs to the actual \(\dot Z_\delta\), the union is
+the required lower bound in either case. The construction of \(G^*\) did not use the existence of
+any particular \(r\).
+
+For the collapse take an ordinary generic lift over the collapsed
+model with no prescriptions. For any such \(r\) the interpreted
+quotient filter is countable and directed, and the union of its
+initial segments is a lower bound. This also covers the trivial
+step. The collapse itself is \((<\omega_1)\)-proper by countable
+closure. Explicitly, along a countable tower meet each model's
+dense sets by a descending sequence in that model, taking its
+union in the next model. At limit blocks use the same induction
+on the length of a tower as in Lemma~\ref{tower}, with no
+prescriptions and with unions always legal.
+\end{proof}
+
+\subsection{Forcing \(Q\) with \(\CH\) directly}
+
+\begin{proposition}\label{secondch}
+For every strongly inaccessible \(\theta\) there is a totally proper
+\(\theta\)-cc forcing of size \(\theta\) which makes \(\theta=\omega_2\)
+and forces \(B\land U\land\CH\). It preserves \(\omega_1\) and all
+cardinals and cofinalities at least \(\theta\).
+\end{proposition}
+
+\begin{proof}
+Over the given universe use a countable support iteration
+\((\PP_i:i\le\theta)\). Reserve cofinally many stages \(i\)
+for the countably closed collapse of \(i\) to size at most \(\mu\).
+At the other stages use one of the two orders \(T(C,Z)\) for a
+scheduled request in the prefix extension. Off the event of
+validity use a fixed request of the same kind. Such instances
+exist in every prefix, for example by taking the three cuts
+\(\mu\cdot 2,\mu\cdot 3,\mu\cdot 4\) and thinning a covering
+chain as in Section~\ref{mixed}.
+
+\headerline{Preservation}
+Induct on the length, including \(\theta\).
+Each step is \((<\omega_1)\)-proper by Lemmas~\ref{tower}
+and~\ref{complete}. By countable support preservation
+\cite[Chapter~V, Theorem~3.5]{Shelah} (see also
+\cite[proof of Corollary~2.7]{AFMS}) the prefixes are
+\((<\omega_1)\)-proper. At a successor use total properness of
+the prefix to obtain the common lift of Lemma~\ref{complete}.
+Thus at each length all preceding two-step iterations are
+\(\omega\)-complete. The countable support theorem
+\cite[Theorem~3.3]{ALM} with \(\eta=\omega\) gives total
+properness at that length. In particular, even at a limit of
+countable cofinality no new real appears.
+
+\headerline{Size and scheduling}
+At any bounded stage the prefix has size below \(\theta\) in
+the presentations of Proposition~\ref{joint}. Indeed it leaves
+\(\theta\) inaccessible, and the size bounds for the two word
+orders and the collapse are respectively \(\cc\) and at most
+\((|i|+\aleph_0)^{\aleph_0}\) in the prefix extension. Mixtures
+of labels and countable supports therefore give the same induction
+as there. At \(\theta\) the supports are bounded, and the
+\(\Delta\)-system argument there gives the \(\theta\)-cc. The
+presentation has size at most \(\theta\), and conditions supported
+at distinct nontrivial collapse coordinates give the reverse
+bound. The collapses make every nonzero
+ordinal below \(\theta\) a surjective image of \(\mu\).
+Thus \(\theta=\omega_2\), with the asserted preservation.
+
+Here is why the schedule can handle the changing \(\omega_2\).
+In the final model an input to \(U\) uses at most \(\mu\) bits.
+For an input to \(B\), first fix the triple \(a,b,c<\theta\)
+below a condition deciding it. Name the ladder and the relation
+\(\{(\xi,x):x\in Y_\xi\}\) on \(\mu\times c\), including
+enumerations certifying countability of the nodes. In the
+ground these take fewer than \(\theta\) many antichains of size
+less than \(\theta\). Their supports and that of the condition are
+bounded in \(\theta\). Once past this bound and a collapse above
+\(c\), the entire input is present with \(c<\omega_2\) of the
+prefix. Validity is absolute from then on by the displayed
+witnesses and preservation of \(\mu\). In particular the strict
+increase of the four suprema along a covering sequence witnesses
+the required cofinalities.
+
+At each prefix there are fewer than \(\theta\) names of these
+forms for any fixed \(c<\theta\), by the strong limit property.
+There are only \(\theta\) choices of prefix and \(c\). Reserve
+unboundedly many later slots for each choice and name number,
+separately from the collapse slots, as in Proposition~\ref{joint}.
+The argument below an arbitrary deciding condition shows that
+every final request is served. Its response persists, since the
+required diagrams, columns and words are checked by bounded
+conditions. This proves \(B\land U\).
+
+Finally \(\cc^V<\theta\). Some collapse makes the ground set of
+reals have size at most \(\mu\), and total properness says these
+are all the reals. Hence \(\CH\), independently of the initial
+value of the continuum.
+\end{proof}
+
+\needspace{13\baselineskip}
+\section{Ground cardinals and final positions}\label{assemble}
+
+The table collects the constructions over \(V\). Only the
+proof of \(P\) at \(\mu\) uses measurables. The middle row gives
+a single model.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Ground target & For \(P\) & For \(Q\)\\
+\midrule
+\(\mu\) & \(A\), using measurables (Prop.~\ref{firstch})
+       & \(B\land U\) directly (Prop.~\ref{secondch})\\[3pt]
+\(\theta\) & \multicolumn{2}{c}{\(W\models\Phi\land\Psi\land D\)
+                    \quad (Prop.~\ref{joint})}\\[3pt]
+\(\lambda>\theta,\ \lambda^{\aleph_0}=\lambda\) &
+Random reals over \(W\) (Prop.~\ref{joint}) &
+Paths and readings (Prop.~\ref{pathend})\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{labels}]
+At \(\mu\) use the independent iterations of Section~\ref{ch}.
+At \(\theta\) use \(W\) itself. Above \(\theta\) use the further
+random extension for \(P\) and the construction of
+Sections~\ref{trees}--\ref{master} for \(Q\).
+All these choices start from the same \(V\). Whenever a step has
+been specified in an intermediate extension, the preceding order
+forces its existence. Take a name by the maximum principle and
+compose by the two-step iteration theorem. This gives actual set
+forcings over \(V\), separately for the two conclusions.
+
+All orders used in these compositions are proper in the universe
+where used. If \(\mu\le\cf^V\lambda<\theta\), an old cofinal sequence
+now has size \(\mu\). No new countable sequence can be cofinal by
+the covering property in Lemma~\ref{local}. Thus the new cofinality
+is \(\mu\), including when the old cofinality was already \(\mu\).
+In each case the whole forcing has the \(\theta\)-cc.
+Indeed each factor has this chain condition in its own universe
+and a finite iteration preserves it. Thus all cardinals and all
+cofinalities at least \(\theta\) are preserved.
+\end{proof}
+
+For GCH in \(V\) and \(\cf\lambda>\omega\), every countable
+sequence in \(\lambda\) has bounded range and
+\(\rho^{\aleph_0}\le 2^\rho=\rho^+\le\lambda\) for infinite
+\(\rho<\lambda\). Thus \(\lambda^{\aleph_0}=\lambda\) for the high
+targets in the statement. More generally the countable power
+hypothesis is necessary for a ground target \(\lambda\ge\theta\)
+if all cardinals from \(\theta\) on are preserved. Otherwise an
+old injection of \(\lambda^+\) into \({}^\omega\lambda\) would
+persist, although in the extension
+\(\lambda^{\aleph_0}=\cc^{\aleph_0}=\cc=\lambda\).
+
+\begin{proof}[Proof of Theorem~\ref{positions}]
+The implications follow from Proposition~\ref{syntaxprop} and
+Corollary~\ref{pfaproof}. At index \(1\) use
+Proposition~\ref{secondch} for \(Q\), and, with the additional
+hypothesis on measurables, Proposition~\ref{firstch} for \(P\).
+At index \(2\) take the joint model. From now on let
+\(\eta>2\) be a possible index in \(V\), and assume only that
+\(\theta\) is strongly inaccessible. Write
+\(\beta=\otp([2,\eta))\), so \(2+\beta=\eta\).
+The cardinal \(\theta\) is \(\aleph_\theta\) in \(V\).
+Theorem~\ref{labels} moves the index of \(\theta\) to \(2\)
+and preserves every cardinal from \(\theta\) on. Thus
+\(\aleph_{\theta+\beta}^V\) would be the right target if it had
+the required countable power.
+
+\headerline{Adjusting the powers}
+Make a full-support iteration of length \(\beta\).
+At step \(i\) compute
+\(\kappa_i=\aleph_{\theta+i}\) in the current model. With partial
+functions of size \(<\kappa_i^+\) from \(\kappa_i^+\) to the
+current power set of \(\kappa_i\), force a surjection. This order
+is \(<\kappa_i^+\)-closed. It preserves cardinals through
+\(\kappa_i^+\) and adds no subsets of \(\kappa_i\).
+
+Consider the whole tail starting at \(i\) in the model just before
+that step. Every later closure bound is at least this fixed
+\(\kappa_i^+\) as an ordinal, since forcing cannot turn a
+noncardinal into a cardinal. The tail is
+\(<\kappa_i^+\)-closed. Indeed, recursively along the full support,
+once the lower prefix is constructed it forces the coordinate
+names of a given descending sequence to be decreasing. Choose a
+name for a lower bound there, using a default elsewhere. This
+also proves the assertion by induction at intermediate limits,
+so the fixed regular bound is preserved throughout. Thus the
+cardinal at position \(\theta+i\) and its successor are protected
+from stage \(i\) on, and in the adjusted ground
+\(2^{\kappa_i}=\kappa_i^+\) for all \(i<\beta\).
+
+At a limit index the cardinal is the supremum of the protected
+earlier cardinals. This calculation does not require any bound
+on the sizes of the initial iterations.
+
+The whole iteration is \(<\theta^+\)-closed. It keeps \(\theta\)
+inaccessible and preserves the measures below it, since there
+are no new subsets of smaller cardinals, of their power sets,
+or new short sequences of such subsets. If \(\beta\) is a nonzero
+limit, it still has uncountable cofinality, as no countable
+sequences were added. In that case
+\(\kappa_\beta=\aleph_{\theta+\beta}\) in the adjusted ground is
+a strong limit of uncountable cofinality and
+\(\kappa_\beta^{\aleph_0}=\kappa_\beta\) by the bounded range
+argument. If \(\beta=i+1\), then
+\(\kappa_\beta=2^{\kappa_i}\) has the same countable power
+immediately. We could now apply Theorem~\ref{labels} in the
+adjusted ground. We give a product argument which chooses even
+the high-target order in the original \(V\).
+
+\headerline{Choosing both factors in the original ground}
+Restrict the closed iteration to a cone deciding \(\kappa_\beta\)
+as an ordinal \(\kappa\), and denote this cone by \(\JJ\).
+Then \(\kappa>\theta\) is a ground cardinal, since a noncardinal
+cannot become a cardinal. Put
+\[
+                  \lambda=(\kappa^{\aleph_0})^V .
+\]
+In \(V\) we have \(\lambda^{\aleph_0}=\lambda\). For the desired
+\(S\in\{P,Q\}\) take the \(\theta\)-cc order \(\RR\) just
+constructed for \(S\) at \(\lambda\). Use \(\JJ\times\RR\).
+
+Read the product first with \(\JJ\) as the initial factor.
+It adds no sequences of ordinals of length \(\le\theta\), so
+\(\RR\) is still \(\theta\)-cc. The cardinal \(\kappa\) and the
+whole interval of cardinals from \(\theta\) to \(\kappa\) in the
+adjusted model therefore survive the product. Also \(\JJ\)
+makes \(|\lambda|=\kappa\), since the ground functions from
+\(\omega\) to \(\kappa\) are still exactly all such functions
+and the adjusted countable power is \(\kappa\).
+
+Read the product now with \(\RR\) first. We claim that the
+ground order \(\JJ\) adds no sequences of ordinals of length
+\(<\theta\) over \(V[G_{\RR}]\). Here is the usual proof of
+Easton's lemma. Given an \(\RR\)-name for a dense open subset of
+\(\JJ\) and a starting condition in \(\JJ\), build an antichain
+in \(\RR\), decreasing the \(\JJ\)-condition as we go. As long as
+the antichain is not maximal choose a condition incompatible with
+all its members and strengthen it to force a particular extension
+of the current \(\JJ\)-condition into the named set. Add the
+strengthening to the antichain and use that extension from then
+on. At limits take lower bounds in \(V\). The chain condition
+stops the construction before \(\theta\), and a lower bound is
+forced into the open set by maximality. Repeat for fewer than
+\(\theta\) names, with lower bounds at limits and at the end.
+This proves the claim.
+
+Consequently \(\JJ\) preserves \(\mu\) and \(\theta=\omega_2\)
+over the \(\RR\)-extension. It also preserves \(H(\theta)\).
+An element of \(H(\theta)\) in the product extension can be
+presented by a well-founded extensional relation on a smaller
+ordinal with a distinguished point. The relation was already
+present in the \(\RR\)-extension and its collapse is absolute.
+Thus \(S\) still holds.
+The bijection between \(\lambda\) and the reals in the
+\(\RR\)-extension still lists exactly the reals, so the continuum
+has size \(\kappa\) in the product. From the first factorization,
+the interval of cardinals from \(\theta\) to \(\kappa\) has order
+type \(\beta+1\). Hence \(\kappa=\aleph_{2+\beta}=\aleph_\eta\).
+The index is the original ordinal, although the closed factor
+may have collapsed larger ground cardinals.
+\end{proof}
+
+\section{Verification in Lean}\label{lean}
+
+We verified Theorems~\ref{positions}, \ref{labels} and \ref{moore}
+in Lean~4.36.0 using mathlib and an adaptation of the
+\href{https://github.com/ianklatzco/flypitch/tree/ad649f89e9f3107b7e2ea97a58b2eafdfc80b815/flypitch4}{Lean~4 port}
+of Flypitch~\cite{HanDoorn}. The proof uses ordinary satisfaction
+for the implications and Boolean-valued models for the forcing
+assertions. The module \texttt{PaperII.Final} contains the two main statements,
+\href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/Final.lean#L73}{\texttt{PaperII.explicitModels}} for \(P,Q\) and
+\href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/Final.lean#L145}{\texttt{PaperII.branchModels}} for \(\Phi,\Psi\).
+
+\headerline{One choice of the sentences}
+In \texttt{explicitModels} the two existential quantifiers for
+the sentences precede every quantifier for a large cardinal,
+a target or a forcing order. The witnesses are the formulas
+in~\eqref{pair}. Each has two finite blocks of variables and a
+bounded matrix, with \(\omega_1\) as its only named parameter.
+The proof includes the coding properties of \(A,B\) and the
+counting argument of Lemma~\ref{alm}. The lemma
+\href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/Actual.lean#L25}{\texttt{PaperII.actualH}} identifies satisfaction over \(\HH\)
+with evaluation of the relativized formula at the two sets
+\(H(\omega_2)\) and \(\omega_1\). In this interpretation
+\href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/Actual.lean#L53}{\texttt{PaperII.atH}} proves
+\[
+        \PFA\ \Longrightarrow\ P\land Q\
+                    \Longrightarrow\ \cc=\aleph_2 .
+\]
+
+\headerline{The forcing witnesses}
+For a sentence \(S\) and a ground cardinal \(\kappa\), a witness
+includes a nonempty set forcing \(R\) with nontrivial Boolean
+algebra of truth values. In the universe of names for this algebra,
+every axiom of Flypitch's \(\ZFC\) has value one, and
+\[
+  \bigl\Vert (H(\omega_2),\in,\omega_1)\models S\bigr\Vert_R=1,
+  \qquad
+  \bigl\Vert 2^{\aleph_0}=\check{\kappa}\bigr\Vert_R=1.
+\]
+Here \(H(\omega_2)\) and \(\omega_1\) are internal to the Boolean model.
+The proof also checks that \(\kappa\) remains a cardinal, that
+\(\omega_1\) is preserved and that \(\theta\) becomes \(\omega_2\).
+The separate assertions for \(P\) and \(Q\) allow different
+orders. In \texttt{JointModel} the two witnesses share the same
+\(R\), with \(\kappa=\theta\).
+
+\headerline{The five constructions}
+The table matches the ground targets of Section~\ref{assemble}
+with theorems in the namespace \texttt{PaperII}. The last two
+rows apply to \(\lambda>\theta\) with \(\lambda^{\aleph_0}=\lambda\).
+\begin{center}
+\small
+\begin{tabular*}{.91\linewidth}{@{\extracolsep{\fill}}llll@{}}
+\toprule
+Continuum & Sentence & Proof in the text & Lean theorem\\
+\midrule
+\(\aleph_1\) & \(P\) & Proposition~\ref{firstch} & \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/SmallP.lean#L72}{\texttt{smallP}}\\[2pt]
+\(\aleph_1\) & \(Q\) & Proposition~\ref{secondch} & \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/SmallQ.lean#L48}{\texttt{smallQ}}\\[2pt]
+\(\theta\) & \(P\land Q\) & Proposition~\ref{joint} & \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/HighPathJoint.lean#L110}{\texttt{HighPath.joint\_model}}\\[2pt]
+\(\lambda\) & \(P\) & Proposition~\ref{joint} & \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/HighRandomFinal.lean#L13}{\texttt{HighRandom.above}}\\[2pt]
+\(\lambda\) & \(Q\) & Proposition~\ref{pathend} & \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/HighSecond.lean#L25}{\texttt{HighSecond.above}}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Only \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/SmallP.lean#L72}{\texttt{smallP}} uses measurables unbounded in \(\theta\).
+The other four constructions use strong inaccessibility alone.
+In particular, \texttt{qOnly} gives the full range of targets for
+\(Q\) under this weaker hypothesis.
+
+The formal and printed proofs sometimes differ. Proposition~\ref{firstch}
+first arranges \(\CH\) and uses a preservation theorem of~\cite{ALM}.
+In Lean the two iterations for \(\CH\) start in the original ground,
+whatever the size of its continuum. The formal proofs establish
+preservation by constructing extensions along countable towers of
+models. For \(P\) the construction maintains semigenericity for
+each model in the tower and genericity for a countable model
+containing the tower and controlling the supports.
+
+Above \(\theta\), the proof for \(P\) combines the prediction
+argument on the random algebra with the branch bound. To handle
+a name for a tree on a large cube, the choice of coordinates
+for the smaller cube may depend on the generic for the initial
+segment. For \(Q\) the proof includes the preparation of the trees
+and the enumeration of histories. Neither upper construction
+takes a prepared extension as a hypothesis.
+
+\headerline{Two ways to specify the continuum}
+In Theorem~\ref{labels}, \texttt{CardinalModel} uses the prescribed
+ground cardinal itself. The proof preserves every cardinal at least
+\(\theta\) and the cofinality of every ordinal of ground cofinality
+at least \(\theta\). In Theorem~\ref{positions}, \texttt{PositionModel}
+instead fixes the ordinal \(\eta\). The proof uses Boolean values to
+describe the increasing enumeration of the infinite initial ordinals
+through \(\kappa\) and verifies that \(\kappa\) occurs at index \(\eta\).
+For \(\eta>2\), \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/PaperII/ProductIndex.lean#L100}{\texttt{Product.at\_index}} combines a closed adjustment
+with one of the two upper constructions. This distinction matters
+when the adjustment collapses larger ground cardinals.
+
+\headerline{Theorem~\ref{moore}}
+Why is a separate proof needed? The sentence \(P\) can hold
+with \(\CH\), whereas \(\Phi\) rules it out.
+The proof of \texttt{branchModels} therefore returns to the
+constructions before taking the disjunctions in~\eqref{pair}. The proofs \texttt{Branch.trees}
+and \texttt{Branch.readings} give \(\Phi\) and \(\Psi\) respectively
+above \(\theta\), and \texttt{Branch.both} gives both on one order
+at \(\theta\). In addition to the ground targets of
+Theorem~\ref{moore}, the proof gives each principle separately
+at every possible final index \(\eta\ge2\).
+
+\headerline{The formulation of \(\PFA\)}
+Lean uses codes for conditions and dense sets. Let \(M\) be a
+countable set of codes closed under a specified countable-valued
+operation. The properness test asks that every condition coded
+in \(M\) have an extension \(q\) such that, for each dense set
+coded in \(M\), its members coded in \(M\) are predense below \(q\).
+Ordinary \(\PFA\) suffices. Take \(M\) to be the trace of a countable
+elementary model containing the coding maps and the operation.
+The trace is closed, and injectivity of the condition coding
+puts the corresponding conditions in the model. Thus \(q\) is
+a master condition in the usual sense. Apply \(\PFA\) on the
+specified cone.
+
+\headerline{Proof files}
+\url{https://github.com/SerafimBatzoglou/continuum-neutrality}\par
+\noindent The \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/VERIFICATION.md}{verification guide} and \href{https://github.com/SerafimBatzoglou/continuum-neutrality/blob/3484af06037d24fc8c985d366beb6a3044d786fb/REPLAY.txt}{replay record} accompany revision~\href{https://github.com/SerafimBatzoglou/continuum-neutrality/tree/3484af06037d24fc8c985d366beb6a3044d786fb}{\texttt{3484af06037d}}.
+
+\needspace{11\baselineskip}
+\headerline{Scope}
+We use the forcing theorem externally to pass from Boolean value
+one to truth in generic extensions. The Lean proofs establish
+the semantic and Boolean-valued statements of the three theorems.
+They do not formalize syntactic derivations in \(\ZFC\).
+Corollary~\ref{two} is a separate deduction using the standard
+forcing of \(\PFA\) from a supercompact.
+
+\headerline{Checks}
+Neither \texttt{explicitModels} nor \texttt{branchModels} takes
+a forcing construction or a preservation theorem as a hypothesis.
+A clean build compiled all 1,600 project modules. A separate audit
+of 38,896 declarations found only the axioms \texttt{propext},
+\texttt{Classical.choice} and \texttt{Quot.sound}. The module
+\texttt{PaperII.Final} and its imports passed fresh kernel replay.
+
+\headerline{Contributions}
+Serafim Batzoglou directed the investigation and requested the
+generalization, formalization and manuscript. GPT~6.3 Astra in
+OpenAI Codex developed the mathematical arguments, assisted with
+the literature search, wrote the Lean proofs and drafted the
+manuscript. OpenAI Codex also prepared this revision.
+Independent human verification of the proofs is not claimed.
+
+\needspace{10\baselineskip}
+\pdfbookmark[1]{References}{refs}
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{5pt}
+\bibitem{AFMS}
+D.~Asper\'o, S.-D.~Friedman, M.~A.~Mota and M.~Sabok,
+\emph{Bounded forcing axioms and Baumgartner's conjecture}.
+\arxiv{1102.2275v1}.
+
+\bibitem{ALM}
+D.~Asper\'o, P.~Larson and J.~T.~Moore,
+\emph{Forcing axioms and the continuum hypothesis},
+Acta Math. \textbf{210} (2013), 1--29.
+\doi{10.1007/s11511-013-0089-7}.
+Numbering and pages refer to the
+\href{https://pi.math.cornell.edu/~justin/Ftp/FA_CH.pdf}{Cornell manuscript}.
+
+\bibitem{I}
+S.~Batzoglou,
+\href{https://hexagonmath.org/2612.07785v1}{\emph{Low-complexity coding,
+the continuum function, and definable well-orders}},
+Hexagon 2612.07785v1, 2026.
+
+\bibitem{BRY}
+A.~M.~Brodsky, A.~Rinot and S.~Yadai,
+\emph{Proxy principles in combinatorial set theory}.
+\arxiv{2403.14815v1}.
+
+\bibitem{CV}
+A.~E.~Caicedo and B.~Veli\v ckovi\'c,
+\href{https://andrescaicedo.wordpress.com/wp-content/uploads/2010/04/delta1.pdf}{\emph{The bounded proper forcing axiom and well orderings of the reals}},
+Math. Res. Lett. \textbf{13} (2006), 393--408.
+
+\bibitem{DS}
+K.~J.~Devlin and S.~Shelah,
+\href{https://shelah.logic.at/files/95718/65.pdf}{\emph{A weak version of
+\(\diamondsuit\) which follows from \(2^{\aleph_0}<2^{\aleph_1}\)}},
+Israel J. Math. \textbf{29} (1978), 239--247.
+
+\bibitem{HanDoorn}
+J.~M.~Han and F.~van Doorn,
+\emph{A formal proof of the independence of the continuum hypothesis},
+Proc. 9th ACM SIGPLAN International Conference on Certified Programs and Proofs,
+ACM, 2020, pp.~353--366. \doi{10.1145/3372885.3373826}.
+
+\bibitem{Jech}
+T.~Jech, \emph{Set Theory}, third millennium edition, revised and
+expanded, Springer, Berlin, 2003. \doi{10.1007/3-540-44761-X}.
+
+\bibitem{LHS}
+C.~Lambie-Hanson and \v S.~Stejskalov\'a,
+\emph{Guessing models, trees, and cardinal arithmetic}.
+\arxiv{2303.01366v1}.
+
+\bibitem{Laver}
+R.~Laver, \emph{Random reals and Souslin trees},
+Proc. Amer. Math. Soc. \textbf{100} (1987), 531--534.
+\doi{10.1090/S0002-9939-1987-0891159-4}.
+
+\bibitem{Moh}
+R.~Mohammadpour, \emph{Almost strong properness}.
+\arxiv{2011.00842v3}.
+
+\bibitem{Moore}
+J.~T.~Moore,
+\href{https://pi.math.cornell.edu/~justin/Ftp/c_aleph2.pdf}{\emph{What makes the continuum \(\aleph_2\)}},
+Cornell manuscript, Problem~14.4, p.~28.
+
+\bibitem{Shelah}
+S.~Shelah, \emph{Proper and Improper Forcing}, second edition,
+Springer, Berlin, 1998.
+
+\bibitem{Switzer}
+C.~B.~Switzer, \emph{The special tree number}.
+\arxiv{2203.04186v3}.
+\end{thebibliography}
+\end{document}

@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0009-0009-1513-8452"
 repository-code: "https://github.com/SerafimBatzoglou/continuum-neutrality"
 license: Apache-2.0
+commit: "3484af06037d24fc8c985d366beb6a3044d786fb"
 date-released: 2026-12-26
 keywords:
   - set theory

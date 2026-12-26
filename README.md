@@ -2,7 +2,7 @@
 
 [Serafim Batzoglou](https://orcid.org/0009-0009-1513-8452) · 26 December 2026
 
-[Main theorems in Lean](PaperII/Final.lean#L73) · [Verification guide](VERIFICATION.md) · [Audit and replay](REPLAY.txt)
+[Read the paper (PDF)](paper/main.pdf) · [LaTeX source](paper/main.tex) · [Main theorems in Lean](PaperII/Final.lean#L73) · [Verification guide](VERIFICATION.md) · [Audit and replay](REPLAY.txt)
 
 The proper forcing axiom (PFA) implies that there are exactly ℵ₂ real numbers.
 How many consequences of PFA do we need to recover this conclusion if each
@@ -51,6 +51,14 @@ models of set theory. The [guide](VERIFICATION.md) explains the scope of
 the formalization and how to reproduce the checks. This repository uses
 [Paper I](https://github.com/SerafimBatzoglou/continuum-coding/tree/fcb0229ae4984e61b88bc7a739fe6cb58d357662)
 at a fixed revision as a Lake dependency.
+
+## Manuscript
+
+Section 13 links to [proof revision 3484af06037d](https://github.com/SerafimBatzoglou/continuum-neutrality/tree/3484af06037d24fc8c985d366beb6a3044d786fb).
+The [LaTeX file](paper/main.tex) includes the figures and bibliography.
+With a current TeX Live installation, run `pdflatex main.tex` three times
+inside `paper/`. [Checksums](paper/SHA256SUMS) identify the published PDF
+and source. Build timestamps can change the PDF checksum.
 
 ## Credit and license
 
